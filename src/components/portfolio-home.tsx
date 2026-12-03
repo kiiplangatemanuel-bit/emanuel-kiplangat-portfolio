@@ -24,6 +24,7 @@ const focusAreas = [
 
 export default function PortfolioHome({ profile, projects, skills, education }: Props) {
   const initials = profile.full_name.split(" ").map(part => part[0]).slice(0, 2).join("");
+  const publicEmail = "kiiplangatemanuel@gmail.com";
   const groups = skills.reduce<Record<string, Skill[]>>((result, skill) => {
     (result[skill.category || "Technology"] ??= []).push(skill);
     return result;
@@ -95,7 +96,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
               <div className="premium-socials">
                 {profile.github_url && <a href={profile.github_url} target="_blank" rel="noreferrer"><Github size={16}/> GitHub <ArrowUpRight size={13}/></a>}
                 {profile.linkedin_url && <a href={profile.linkedin_url} target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn <ArrowUpRight size={13}/></a>}
-                {profile.email && <a href={"mailto:" + profile.email}><Mail size={16}/> Email <ArrowUpRight size={13}/></a>}
+                {publicEmail && <a href={"mailto:" + publicEmail}><Mail size={16}/> Email <ArrowUpRight size={13}/></a>}
               </div>
             </div>
           </div>
@@ -160,7 +161,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
       <section className="premium-contact" id="contact">
         <div className="premium-container premium-contact-inner"><div className="premium-section-index">06 / LET’S CONNECT</div><h2>Let’s find the<br/><span>right next step.</span></h2><p>For internship and employment opportunities, freelance projects or technical collaboration, choose the route that best describes your enquiry. Messages are handled through the existing portfolio contact system.</p>
           <div className="premium-actions">
-            {profile.email && <a className="premium-button premium-button-primary" href={"mailto:" + profile.email}><Mail size={16}/> Send an email <ArrowUpRight size={15}/></a>}
+            {publicEmail && <a className="premium-button premium-button-primary" href={"mailto:" + publicEmail}><Mail size={16}/> Send an email <ArrowUpRight size={15}/></a>}
             {profile.phone && <a className="premium-button premium-button-ghost" href={"https://wa.me/" + whatsappNumber(profile.phone) + "?text=" + encodeURIComponent("Hello Emanuel, I found your portfolio and would like to connect.")} target="_blank" rel="noreferrer"><MessageCircle size={16}/> WhatsApp <ArrowUpRight size={15}/></a>}
             <Link className="premium-button premium-button-ghost" href="/portfolio#contact">Send a project enquiry <ArrowUpRight size={15}/></Link>
             <Link className="premium-button premium-button-ghost" href="/portfolio#contact">Internship / employment enquiry <ArrowUpRight size={15}/></Link>
