@@ -509,3 +509,63 @@ h1 { font-size:clamp(46px,6.4vw,78px); line-height:1.04; letter-spacing:-.075em;
 }
 
 .nexora-brand > .nexora-mark { color: #c6a66b; }
+
+
+/* NEXORA Phase 3 — editorial project case studies */
+.nexora-case-page{min-height:100vh;background:#070b13;color:#f4f7fb;padding:0 0 35px}
+.nexora-case-shell{width:min(1120px,calc(100% - 56px));margin:0 auto}
+.nexora-case-nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(178,197,222,.14)}
+.nexora-case-brand{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:900;letter-spacing:.12em}
+.nexora-case-brand small{align-self:flex-end;margin:0 0 3px -5px;color:#9aa9bc;font-size:9px;font-weight:550;letter-spacing:0}
+.nexora-back-link,.nexora-case-footer a{display:inline-flex;align-items:center;gap:8px;color:#aebbd0;font-size:11px;font-weight:700;transition:color .2s}
+.nexora-back-link:hover,.nexora-case-footer a:hover{color:#8bb8ff}
+.nexora-case-hero{padding:100px 0 58px;max-width:900px}
+.nexora-case-kicker{display:flex;align-items:center;gap:12px;color:#8bb8ff;font-size:9px;font-weight:850;letter-spacing:.18em}
+.nexora-case-kicker>span,.nexora-status-dot{width:7px;height:7px;border-radius:50%;background:#c6a66b;box-shadow:0 0 0 5px rgba(198,166,107,.1)}
+.nexora-case-kicker i,.nexora-case-section-label i{height:1px;width:28px;background:rgba(178,197,222,.25)}
+.nexora-case-hero h1{margin:28px 0 18px;font-size:clamp(48px,8vw,86px);line-height:1;letter-spacing:-.075em}
+.nexora-case-hero h1>span{color:#c6a66b}
+.nexora-case-summary{max-width:760px;color:#aeb9c9;font-size:19px;line-height:1.75}
+.nexora-status-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px;padding:15px 17px;border:1px solid rgba(178,197,222,.14);background:#0d1624;border-radius:5px}
+.nexora-status-row strong{font-size:11px;color:#e7edf6}
+.nexora-status-row>span:last-child{color:#8999ad;font-size:10px;line-height:1.6}
+.nexora-status-dot{width:6px;height:6px;box-shadow:none;flex:none}
+.nexora-case-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}
+.nexora-case-button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 16px;border:1px solid rgba(178,197,222,.2);border-radius:4px;color:#dce5f0;font-size:11px;font-weight:750}
+.nexora-case-button:hover{border-color:#8bb8ff;color:#8bb8ff}
+.nexora-case-button.primary{background:#8bb8ff;border-color:#8bb8ff;color:#101a2b}
+.nexora-case-button.primary:hover{background:#c6a66b;border-color:#c6a66b;color:#101a2b}
+.nexora-case-tech{margin-top:48px;padding-top:23px;border-top:1px solid rgba(178,197,222,.14)}
+.nexora-case-label{display:flex;align-items:center;gap:9px;color:#8bb8ff;font-size:9px;font-weight:800;letter-spacing:.15em}
+.nexora-case-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.nexora-case-tags span{padding:8px 10px;border:1px solid rgba(178,197,222,.15);border-radius:3px;color:#b7c5d5;font-size:10px}
+.nexora-case-cover{margin:0;padding:13px;border:1px solid rgba(178,197,222,.14);border-radius:6px;background:#0d1624}
+.nexora-case-cover img{display:block;width:100%;height:auto;max-height:620px;object-fit:cover;border-radius:3px}
+.nexora-case-cover figcaption{padding:11px 3px 0;color:#73849a;font-size:9px}
+.nexora-case-no-image{min-height:300px;display:grid;place-items:center;padding:40px;border:1px dashed rgba(178,197,222,.2);background:radial-gradient(ellipse at 65% 35%,rgba(40,96,144,.2),transparent 55%),#0b1421;text-align:center}
+.nexora-case-no-image>div{max-width:430px}
+.nexora-case-no-image span{color:#8bb8ff;font-size:9px;font-weight:800;letter-spacing:.18em}
+.nexora-case-no-image strong{display:block;margin-top:17px;font-size:clamp(24px,4vw,38px);letter-spacing:-.05em}
+.nexora-case-no-image p{color:#8999ad;font-size:11px;line-height:1.7}
+.nexora-case-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}
+.nexora-case-gallery figure{margin:0;padding:8px;border:1px solid rgba(178,197,222,.14);background:#0d1624}
+.nexora-case-gallery img{display:block;width:100%;height:auto;object-fit:cover}
+.nexora-case-overview{display:grid;grid-template-columns:.65fr 1.35fr;gap:55px;padding:90px 0;border-bottom:1px solid rgba(178,197,222,.14)}
+.nexora-case-section-label{display:flex;align-items:center;gap:12px;color:#8bb8ff;font-size:9px;font-weight:850;letter-spacing:.17em}
+.nexora-case-overview h2{margin:0;font-size:clamp(36px,5vw,54px);line-height:1.08;letter-spacing:-.06em}
+.nexora-case-overview h2 span{color:#c6a66b}
+.nexora-case-overview p{max-width:730px;margin:0;color:#aab7c8;font-size:14px;line-height:1.95;white-space:pre-line}
+.nexora-case-story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:55px 0}
+.nexora-story-card{min-height:235px;padding:25px;border:1px solid rgba(178,197,222,.14);background:linear-gradient(145deg,#0e1929,#0a111d);border-radius:5px}
+.nexora-story-meta{display:flex;align-items:center;gap:10px;color:#8bb8ff}
+.nexora-story-meta>span{font-size:10px;font-weight:850;color:#c6a66b}
+.nexora-story-meta small{font-size:8px;font-weight:850;letter-spacing:.15em}
+.nexora-story-card h2{margin:28px 0 12px;font-size:20px;letter-spacing:-.04em}
+.nexora-story-card p{margin:0;color:#9aa9bc;font-size:12px;line-height:1.9;white-space:pre-line}
+.nexora-case-integrity{display:flex;gap:14px;align-items:flex-start;padding:21px;border:1px solid rgba(198,166,107,.25);background:rgba(198,166,107,.055);color:#c6a66b}
+.nexora-case-integrity svg{flex:none;margin-top:2px}
+.nexora-case-integrity strong{font-size:11px;color:#e6d6b9}
+.nexora-case-integrity p{margin:6px 0 0;color:#9aa9bc;font-size:10px;line-height:1.7}
+.nexora-case-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:32px 0 10px;margin-top:35px;border-top:1px solid rgba(178,197,222,.14)}
+.nexora-case-footer>span{color:#718197;font-size:9px}
+@media(max-width:700px){.nexora-case-shell{width:calc(100% - 36px)}.nexora-case-nav{min-height:70px}.nexora-case-hero{padding:72px 0 45px}.nexora-case-summary{font-size:15px}.nexora-status-row{align-items:flex-start}.nexora-case-gallery,.nexora-case-story{grid-template-columns:1fr}.nexora-case-overview{grid-template-columns:1fr;gap:25px;padding:65px 0}.nexora-story-card{min-height:0}.nexora-case-footer{align-items:flex-start;flex-direction:column}.nexora-case-no-image{min-height:240px}}
