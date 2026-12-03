@@ -33,7 +33,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
     <main className="premium-home">
       <header className="premium-header">
         <div className="premium-container premium-nav">
-          <Link className="premium-brand" href="/" aria-label="Kiplangat Software Solutions home">K<span>.</span>S<span className="brand-word">S</span></Link>
+          <Link className="premium-brand nexora-brand" href="/" aria-label="NEXORA by Emanuel Kirui home"><span className="nexora-mark" aria-hidden="true">N</span><span className="nexora-word">NEXORA</span><small>by Emanuel Kirui</small></Link>
           <nav className="premium-nav-links" aria-label="Main navigation">
             <a href="#about">About</a><a href="#work">Projects</a><a href="#expertise">Expertise</a><a href="#education">Education</a>
             <Link href="/blog">Journal</Link><Link href="/cv">CV</Link>
@@ -45,8 +45,8 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
       <section className="premium-hero" id="home">
         <div className="premium-container premium-hero-grid">
           <div className="premium-hero-copy">
-            <div className="premium-overline"><span className="premium-pulse"/> INDEPENDENT SOFTWARE DEVELOPER <span className="overline-divider"/> KENYA</div>
-            <h1>Turning complex ideas into <span>useful software.</span></h1>
+            <div className="premium-overline"><span className="premium-pulse"/> NEXORA <span className="overline-divider"/> SOFTWARE ENGINEERING <span className="overline-divider"/> KENYA</div>
+            <h1>Engineering ideas into <span>useful software.</span></h1>
             <p className="premium-lead">{profile.bio}</p>
             <div className="premium-actions">
               <a className="premium-button premium-button-primary" href="#work">Explore selected work <ArrowUpRight size={17}/></a>
@@ -87,7 +87,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
           <div className="premium-section-heading"><span className="premium-section-index">01 / ABOUT</span><span className="premium-section-rule"/></div>
           <div className="premium-about-grid">
             <h2>Engineering with curiosity.<br/><span>Building with intention.</span></h2>
-            <div className="premium-about-copy"><p>I’m <strong>{profile.full_name}</strong>, founder of Kiplangat Software Solutions. I enjoy turning practical challenges into clear, dependable digital experiences.</p><p>My work and learning focus on backend engineering, full-stack applications, data systems and thoughtful AI integration. I value clean architecture, useful outcomes and continuous improvement.</p>
+            <div className="premium-about-copy"><p>I’m <strong>{profile.full_name}</strong>, the developer behind NEXORA. I enjoy turning practical challenges into clear, dependable digital experiences.</p><p>My work and learning focus on backend engineering, full-stack applications, data systems and thoughtful AI integration. I value clean architecture, useful outcomes and continuous improvement.</p>
               <div className="premium-socials">
                 {profile.github_url && <a href={profile.github_url} target="_blank" rel="noreferrer"><Github size={16}/> GitHub <ArrowUpRight size={13}/></a>}
                 {profile.linkedin_url && <a href={profile.linkedin_url} target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn <ArrowUpRight size={13}/></a>}
@@ -111,7 +111,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
                 {project.image_url ? <Image src={project.image_url} alt={project.title + " project screenshot"} fill sizes="(max-width: 760px) 100vw, 50vw" unoptimized className="premium-project-image"/> : <div className="project-placeholder-ui"><div className="placeholder-ui-top"><i/><i/><i/><span>{project.slug}</span></div><div className="placeholder-ui-content"><div className="placeholder-ui-sidebar"/><div className="placeholder-ui-main"><b>{project.title}</b><span/><span/><div className="placeholder-ui-blocks"><i/><i/><i/></div></div></div></div>}
                 <span className="premium-project-number">0{index + 1}</span>
               </div>
-              <div className="premium-project-info"><div className="premium-project-kicker">{project.featured ? "FEATURED PROJECT" : "SELECTED PROJECT"}</div><h3>{project.title}</h3><p>{project.summary}</p><div className="premium-tags">{project.technologies?.slice(0, 5).map(tag => <span key={tag}>{tag}</span>)}</div><div className="premium-project-links"><Link href={"/projects/" + project.slug}>Read case study <ArrowUpRight size={15}/></Link>{project.live_url && <a href={project.live_url} target="_blank" rel="noreferrer">Live project <ArrowUpRight size={15}/></a>}</div></div>
+              <div className="premium-project-info"><div className="premium-project-kicker">{project.slug === "civictrack-kenya" ? "ACADEMIC PROJECT · PROPOSAL" : project.slug === "onecore-digital-hub" ? "PRODUCT · IN DEVELOPMENT" : project.slug === "peachcar" ? "LIVE PROJECT · INVENTORY PENDING" : project.featured ? "FEATURED PROJECT" : "SELECTED PROJECT"}</div><h3>{project.title}</h3><p>{project.summary}</p><div className="premium-tags">{project.technologies?.slice(0, 5).map(tag => <span key={tag}>{tag}</span>)}</div><div className="premium-project-links"><Link href={"/projects/" + project.slug}>Read case study <ArrowUpRight size={15}/></Link>{project.live_url && <a href={project.live_url} target="_blank" rel="noreferrer">Live project <ArrowUpRight size={15}/></a>}</div></div>
             </article>)}
             {selectedProjects.length === 0 && <div className="premium-empty-work"><h3>Project stories are taking shape.</h3><p>New work will appear here as it is documented and published.</p></div>}
           </div>
@@ -144,7 +144,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
         </div>
       </section>
 
-      <footer className="premium-footer"><div className="premium-container premium-footer-inner"><Link className="premium-brand" href="/">K<span>.</span>S<span className="brand-word">S</span></Link><span>© {new Date().getFullYear()} Kiplangat Software Solutions · Built by {profile.full_name}</span><a href="#home">Back to top ↑</a></div></footer>
+      <footer className="premium-footer"><div className="premium-container premium-footer-inner"><Link className="premium-brand nexora-brand" href="/" aria-label="NEXORA by Emanuel Kirui home"><span className="nexora-mark" aria-hidden="true">N</span><span className="nexora-word">NEXORA</span><small>by Emanuel Kirui</small></Link><span>© {new Date().getFullYear()} NEXORA by Emanuel Kirui · Technology built with purpose.</span><a href="#home">Back to top ↑</a></div></footer>
     </main>
   );
 }
