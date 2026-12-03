@@ -569,3 +569,20 @@ h1 { font-size:clamp(46px,6.4vw,78px); line-height:1.04; letter-spacing:-.075em;
 .nexora-case-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:32px 0 10px;margin-top:35px;border-top:1px solid rgba(178,197,222,.14)}
 .nexora-case-footer>span{color:#718197;font-size:9px}
 @media(max-width:700px){.nexora-case-shell{width:calc(100% - 36px)}.nexora-case-nav{min-height:70px}.nexora-case-hero{padding:72px 0 45px}.nexora-case-summary{font-size:15px}.nexora-status-row{align-items:flex-start}.nexora-case-gallery,.nexora-case-story{grid-template-columns:1fr}.nexora-case-overview{grid-template-columns:1fr;gap:25px;padding:65px 0}.nexora-story-card{min-height:0}.nexora-case-footer{align-items:flex-start;flex-direction:column}.nexora-case-no-image{min-height:240px}}
+
+
+/* NEXORA Phase 4 — service presentation and enquiry conversion */
+.premium-services{background:#0a101b}
+.premium-services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:42px}
+.premium-service-card{position:relative;min-height:230px;padding:27px;border:1px solid var(--p-line);background:linear-gradient(145deg,#111d2d,#0c1421);border-radius:5px;transition:transform .25s,border-color .25s}
+.premium-service-card:hover{transform:translateY(-4px);border-color:rgba(139,184,255,.45)}
+.premium-service-card>svg{color:var(--p-accent)}
+.premium-service-index{position:absolute;right:24px;top:23px;color:#65758b;font-size:10px;font-weight:800;letter-spacing:.12em}
+.premium-service-card h3{margin:23px 0 10px;font-size:17px;letter-spacing:-.035em}
+.premium-service-card p{max-width:460px;min-height:45px;margin:0;color:var(--p-muted);font-size:12px;line-height:1.8}
+.premium-service-card>span{display:inline-block;margin-top:18px;color:#8bb8ff;font-size:9px;font-weight:750;letter-spacing:.05em}
+.premium-services-note{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:14px;margin-top:18px;padding:19px;border:1px solid rgba(198,166,107,.24);background:rgba(198,166,107,.045);color:#c6a66b}
+.premium-services-note p{margin:0;color:#aeb9c9;font-size:11px;line-height:1.75}
+.premium-services-note a{display:inline-flex;align-items:center;gap:7px;color:#e5d4b1;font-size:10px;font-weight:800;white-space:nowrap}
+.premium-services-note a:hover{color:#8bb8ff}
+@media(max-width:680px){.premium-services-grid{grid-template-columns:1fr;gap:10px}.premium-service-card{min-height:0;padding:22px}.premium-service-card p{min-height:0}.premium-services-note{grid-template-columns:18px 1fr}.premium-services-note a{grid-column:2}}
