@@ -88,7 +88,7 @@ export default async function CvPage() {
     </section>
 
     <section className="section cv-section" id="selected-work">
-      <div className="section-kicker">02 / SELECTED ENGINEERING WORK</div>
+      <div className="section-kicker">03 / SELECTED ENGINEERING WORK</div>
       <h2>Projects & practical experience</h2>
       <p className="cv-section-intro">Explore each case study, inspect the source repositories and open live deployments where available.</p>
       <div className="cv-project-list">
@@ -119,26 +119,26 @@ export default async function CvPage() {
     </section>
 
     <section className="section cv-section">
-      <div className="section-kicker">03 / EXPERIENCE</div>
+      <div className="section-kicker">04 / EXPERIENCE</div>
       <h2>Professional & project experience</h2>
       {experience.length ? experience.map(item => <article className="timeline-item" key={item.id}><div className="timeline-date">{item.start_date || "Experience"} — {item.end_date || "Present"}</div><div><h3>{item.role}</h3><p className="timeline-org">{item.organization}</p><p className="muted">{item.description}</p></div><BriefcaseBusiness size={18}/></article>) : <article className="cv-founder-entry"><div className="cv-project-status">INDEPENDENT SOFTWARE DEVELOPMENT</div><h3>Founder · Kiplangat Software Solutions</h3><p>Independent software development practice focused on websites, backend systems and practical digital solutions. Selected work is documented in the project case studies above.</p><small>Founder role; not presented as salaried employment.</small></article>}
     </section>
 
     <section className="section cv-section">
-      <div className="section-kicker">04 / EDUCATION</div>
+      <div className="section-kicker">05 / EDUCATION</div>
       <h2>Academic background</h2>
       {education.map(item => <article className="timeline-item" key={item.id}><div className="timeline-date">{item.start_year || "Undergraduate"} — {item.end_year || "Present"}</div><div><h3>{item.qualification}</h3><p className="timeline-org">{item.institution}</p>{item.details && <p className="muted">{item.details}</p>}</div><BookOpen size={18}/></article>)}
     </section>
 
     <section className="section cv-section">
-      <div className="section-kicker">05 / TECHNICAL TOOLKIT</div>
+      <div className="section-kicker">06 / TECHNICAL TOOLKIT</div>
       <h2>Skills & technologies</h2>
       <p className="muted">Grouped by the categories maintained in the portfolio content system.</p>
       <div className="cv-skill-groups">{Object.entries(skillGroups).map(([category, items]) => <article className="cv-skill-group" key={category}><h3>{category}</h3><div className="tags">{items.map(skill => <span className="tag" key={skill.id}>{skill.name}{skill.proficiency ? " · " + skill.proficiency : ""}</span>)}</div></article>)}</div>
     </section>
 
     {certifications.length > 0 && <section className="section cv-section">
-      <div className="section-kicker">06 / VERIFIED CREDENTIALS</div><h2>Certifications</h2>
+      <div className="section-kicker">07 / VERIFIED CREDENTIALS</div><h2>Certifications</h2>
       <div className="cv-cert-grid">{certifications.map(item => <article key={item.id}><ShieldCheck size={17}/><div><h3>{item.name}</h3><p>{item.issuer}{item.issue_date ? " · " + item.issue_date : ""}</p>{item.description && <small>{item.description}</small>}{item.credential_url && <a href={item.credential_url} target="_blank" rel="noreferrer">Verify credential <ArrowUpRight size={13}/></a>}</div></article>)}</div>
     </section>}
 
