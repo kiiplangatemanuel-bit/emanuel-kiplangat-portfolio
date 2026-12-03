@@ -92,7 +92,7 @@ export default function SlidePortfolio({ profile, projects, skills, education }:
     <main className="slide-portfolio">
       <div className="site-shell slide-shell">
         <nav className="nav slide-nav" aria-label="Main navigation">
-          <a className="brand" href="#home" onClick={event => { event.preventDefault(); goTo(0); }} aria-label={profile.full_name + " home"}>EK<span>.</span></a>
+          <a className="brand" href="#home" onClick={event => { event.preventDefault(); goTo(0); }} aria-label={profile.full_name + " home"}>KSS<span>.</span></a>
           <div className="navlinks" aria-label="Portfolio sections">
             {slides.slice(1, 5).map((slide, index) => <button key={slide.id} type="button" className={active === index + 1 ? "active" : ""} onClick={() => goTo(index + 1)} aria-current={active === index + 1 ? "page" : undefined}>{slide.label}</button>)}<Link href="/portfolio">Portfolio 2.0</Link><Link href="/blog">Blog</Link><Link href="/cv">CV</Link>
           </div>
@@ -125,8 +125,8 @@ export default function SlidePortfolio({ profile, projects, skills, education }:
           >
             <section className="portfolio-slide hero" id="home" inert={active !== 0} aria-hidden={active !== 0} aria-label="Home" aria-roledescription="slide">
               <div className="hero-copy">
-                <div className="eyebrow"><span className="status-dot"/> Information Technology undergraduate · Kenya</div>
-                <h1>Building digital products that <span className="gradient-text">solve real problems.</span></h1>
+                <div className="eyebrow"><span className="status-dot"/> Independent software developer · Kenya</div>
+                <h1>Software that helps businesses <span className="gradient-text">move forward.</span></h1>
                 <p className="hero-lead">{profile.bio}</p>
                 <div className="actions">
                   <button className="btn primary" type="button" onClick={() => goTo(2)}>Explore my work <ArrowUpRight size={17}/></button>
@@ -150,7 +150,7 @@ export default function SlidePortfolio({ profile, projects, skills, education }:
 
             <section className="portfolio-slide intro-strip" id="about" inert={active !== 1} aria-hidden={active !== 1} aria-label="About me" aria-roledescription="slide">
               <div className="section-kicker">01 / About me</div>
-              <div><h2>Technology is most powerful when it makes everyday work better.</h2><p className="muted">I’m an Information Technology student at Karatina University, building my experience through practical software projects. I’m interested in thoughtful user experiences, dependable web applications and systems that connect people with the tools they need.</p><div className="slide-inline-actions"><button className="btn secondary" type="button" onClick={() => goTo(2)}>See selected work <ArrowRight size={15}/></button></div></div>
+              <div><h2>Practical software. Thoughtful engineering. Real-world impact.</h2><p className="muted">I’m Emanuel Kiplangat Kirui, founder of Kiplangat Software Solutions. I help businesses and individuals turn ideas and operational challenges into useful digital products. My work focuses on clean, dependable web applications, backend engineering and modern software integrations.</p><div className="services-grid" style={{marginTop:28}}>{[{title:"Business websites",description:"Responsive, professional websites that build trust and help customers reach you."},{title:"Java & Spring Boot",description:"Backend applications, REST APIs and business workflows built for maintainability."},{title:"Database systems",description:"PostgreSQL-backed applications, data models and secure integrations."},{title:"AI integration",description:"Practical AI features and workflow automation that support real business needs."}].map(service=><article className="service-card" key={service.title}><h3>{service.title}</h3><p>{service.description}</p></article>)}</div><div className="slide-inline-actions"><button className="btn secondary" type="button" onClick={() => goTo(2)}>See selected work <ArrowRight size={15}/></button></div></div>
             </section>
 
             <section className="portfolio-slide section" id="projects" inert={active !== 2} aria-hidden={active !== 2} aria-label="Selected projects" aria-roledescription="slide">
@@ -178,7 +178,7 @@ export default function SlidePortfolio({ profile, projects, skills, education }:
             </section>
 
             <section className="portfolio-slide contact-slide" id="contact" inert={active !== 5} aria-hidden={active !== 5} aria-label="Contact" aria-roledescription="slide">
-              <div className="contact-section"><div className="contact-glow"/><div className="section-kicker">05 / Contact</div><h2>Have an idea?<br/><span className="gradient-text">Let’s make it useful.</span></h2><p className="muted">I’m open to conversations about technology, collaborations, learning opportunities and meaningful software projects.</p>
+              <div className="contact-section"><div className="contact-glow"/><div className="section-kicker">05 / Contact</div><h2>Have an idea?<br/><span className="gradient-text">Let’s make it useful.</span></h2><p className="muted">Need a business website, backend application, database-driven system or AI integration? Let’s discuss your goals and build a practical solution.</p>
                 <div className="actions">
                   {profile.email && <a className="btn primary" href={`mailto:${profile.email}`}><Mail size={16}/> Email me</a>}
                   {profile.phone && <>
@@ -189,7 +189,7 @@ export default function SlidePortfolio({ profile, projects, skills, education }:
                   {profile.linkedin_url && <a className="btn secondary" href={profile.linkedin_url} target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn</a>}
                 </div>
               </div>
-              <footer className="footer"><a className="brand" href="#home" onClick={event => { event.preventDefault(); goTo(0); }}>EK<span>.</span></a><span>© {new Date().getFullYear()} {profile.full_name}. Built with curiosity.</span><button type="button" onClick={() => goTo(0)}>Back to start ↑</button></footer>
+              <footer className="footer"><a className="brand" href="#home" onClick={event => { event.preventDefault(); goTo(0); }}>KSS<span>.</span></a><span>© {new Date().getFullYear()} Kiplangat Software Solutions. Founded by {profile.full_name}.</span><button type="button" onClick={() => goTo(0)}>Back to start ↑</button></footer>
             </section>
           </div>
         </div>
