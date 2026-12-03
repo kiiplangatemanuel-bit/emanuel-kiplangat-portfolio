@@ -38,7 +38,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
             <a href="#about">About</a><a href="#work">Projects</a><a href="#services">Services</a><a href="#expertise">Expertise</a><a href="#education">Education</a>
             <Link href="/blog">Journal</Link><Link href="/cv">CV</Link>
           </nav>
-          <a className="premium-nav-cta" href="#contact">Let’s talk <ArrowUpRight size={15}/></a>
+          <div className="premium-nav-actions"><Link className="premium-nav-cv" href="/cv">For recruiters · CV</Link><a className="premium-nav-cta" href="#contact">Discuss a project <ArrowUpRight size={15}/></a></div>
         </div>
       </header>
 
@@ -50,7 +50,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
             <p className="premium-lead">{profile.bio}</p>
             <div className="premium-actions">
               <a className="premium-button premium-button-primary" href="#work">Explore selected work <ArrowUpRight size={17}/></a>
-              <a className="premium-button premium-button-ghost" href="#contact">Start a conversation <ArrowRight size={16}/></a>
+              <a className="premium-button premium-button-ghost" href="#contact">Discuss a project <ArrowRight size={16}/></a>\n              <Link className="premium-button premium-button-ghost" href="/cv">Recruiters · View CV <ArrowUpRight size={16}/></Link>
             </div>
             <div className="premium-hero-meta">
               <span><MapPin size={14}/>{profile.location || "Kenya"}</span>
@@ -128,7 +128,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
             <article className="premium-service-card"><div className="premium-service-index">03</div><Database size={22}/><h3>Database & integrations</h3><p>Data modelling, application integration and support connecting the parts of a software workflow.</p><span>PostgreSQL · Supabase · APIs</span></article>
             <article className="premium-service-card"><div className="premium-service-index">04</div><Cloud size={22}/><h3>Technical collaboration</h3><p>Project-based development support, debugging and implementation collaboration with clear scope and communication.</p><span>Git · Testing · Cloud foundations</span></article>
           </div>
-          <div className="premium-services-note"><Sparkles size={16}/><p>Have a defined requirement? Share the problem, expected outcome and preferred timeline. I’ll review the scope and confirm whether it’s a good fit.</p><Link href="/portfolio#contact">Discuss a project <ArrowUpRight size={15}/></Link></div>
+          <div className="premium-services-note"><Sparkles size={16}/><p>Have a defined requirement? Share the problem, expected outcome and preferred timeline. I’ll review the scope and confirm whether it’s a good fit.</p><Link href="/portfolio#contact">Discuss a project <ArrowUpRight size={15}/></Link></div>\n          <div className="premium-opportunity-strip">\n            <article><div className="premium-opportunity-label">FOR RECRUITERS & HIRING TEAMS</div><h3>Assess my experience and engineering work.</h3><p>Review my education, technical toolkit and documented project contributions in one place.</p><Link href="/cv">Open professional CV <ArrowUpRight size={15}/></Link></article>\n            <article><div className="premium-opportunity-label">FOR CLIENTS & COLLABORATORS</div><h3>Start with the problem you need to solve.</h3><p>Share your goals, required functionality and target timeline through the existing enquiry form.</p><Link href="/portfolio#contact">Send a project enquiry <ArrowUpRight size={15}/></Link></article>\n          </div>
         </div>
       </section>
 
@@ -148,11 +148,11 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
       </section>
 
       <section className="premium-contact" id="contact">
-        <div className="premium-container premium-contact-inner"><div className="premium-section-index">06 / LET’S CONNECT</div><h2>Have a problem worth<br/><span>solving?</span></h2><p>Tell me what you’re building, what needs to improve and what a successful outcome looks like. I’ll get back to you about the next step.</p>
+        <div className="premium-container premium-contact-inner"><div className="premium-section-index">06 / LET’S CONNECT</div><h2>Let’s find the<br/><span>right next step.</span></h2><p>For internship and employment opportunities, freelance projects or technical collaboration, choose the route that best describes your enquiry. Messages are handled through the existing portfolio contact system.</p>
           <div className="premium-actions">
             {profile.email && <a className="premium-button premium-button-primary" href={"mailto:" + profile.email}><Mail size={16}/> Send an email <ArrowUpRight size={15}/></a>}
             {profile.phone && <a className="premium-button premium-button-ghost" href={"https://wa.me/" + whatsappNumber(profile.phone) + "?text=" + encodeURIComponent("Hello Emanuel, I found your portfolio and would like to connect.")} target="_blank" rel="noreferrer"><MessageCircle size={16}/> WhatsApp <ArrowUpRight size={15}/></a>}
-            <Link className="premium-button premium-button-ghost" href="/portfolio#contact">Send a project brief <ArrowUpRight size={15}/></Link>
+            <Link className="premium-button premium-button-ghost" href="/portfolio#contact">Send a project enquiry <ArrowUpRight size={15}/></Link>\n            <Link className="premium-button premium-button-ghost" href="/portfolio#contact">Internship / employment enquiry <ArrowUpRight size={15}/></Link>
             <Link className="premium-button premium-button-ghost" href="/cv">View my CV <ArrowUpRight size={15}/></Link>
           </div>
         </div>
