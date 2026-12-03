@@ -22,8 +22,8 @@ export type BlogPost = { id:string; title:string; slug:string; excerpt:string; c
 
 export const defaultProfile: Profile = {
   full_name: "Emanuel Kiplangat Kirui",
-  headline: "Independent Software Developer · Java · AI · Cloud",
-  bio: "I’m the founder of Kiplangat Software Solutions. I design and build practical websites, Java and Spring Boot applications, backend APIs, database-driven systems and AI-powered software. I’m focused on solving real business problems with reliable, maintainable technology.",
+  headline: "Independent Software Developer · Java · Spring Boot · Backend Systems · AI Integration · Cloud",
+  bio: "I’m Emanuel Kiplangat Kirui, founder of Kiplangat Software Solutions and a fourth-year Bachelor of Science in Information Technology student at Karatina University, expected to graduate in 2027. I build practical software solutions, including professional websites, Java and Spring Boot applications, backend APIs and database-driven systems. I’m especially interested in AI integration and cloud technologies, and I aim to deliver reliable, maintainable software that solves real-world problems.",
   location: "Kenya", email: "", phone: "",
   github_url: "https://github.com/kiiplangatemanuel-bit",
   linkedin_url: "", avatar_url: "", resume_url: "",
