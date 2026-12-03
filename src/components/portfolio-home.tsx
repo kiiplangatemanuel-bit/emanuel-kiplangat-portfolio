@@ -50,7 +50,8 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
             <p className="premium-lead">{profile.bio}</p>
             <div className="premium-actions">
               <a className="premium-button premium-button-primary" href="#work">Explore selected work <ArrowUpRight size={17}/></a>
-              <a className="premium-button premium-button-ghost" href="#contact">Discuss a project <ArrowRight size={16}/></a>\n              <Link className="premium-button premium-button-ghost" href="/cv">Recruiters · View CV <ArrowUpRight size={16}/></Link>
+              <a className="premium-button premium-button-ghost" href="#contact">Discuss a project <ArrowRight size={16}/></a>
+              <Link className="premium-button premium-button-ghost" href="/cv">Recruiters · View CV <ArrowUpRight size={16}/></Link>
             </div>
             <div className="premium-hero-meta">
               <span><MapPin size={14}/>{profile.location || "Kenya"}</span>
@@ -128,7 +129,11 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
             <article className="premium-service-card"><div className="premium-service-index">03</div><Database size={22}/><h3>Database & integrations</h3><p>Data modelling, application integration and support connecting the parts of a software workflow.</p><span>PostgreSQL · Supabase · APIs</span></article>
             <article className="premium-service-card"><div className="premium-service-index">04</div><Cloud size={22}/><h3>Technical collaboration</h3><p>Project-based development support, debugging and implementation collaboration with clear scope and communication.</p><span>Git · Testing · Cloud foundations</span></article>
           </div>
-          <div className="premium-services-note"><Sparkles size={16}/><p>Have a defined requirement? Share the problem, expected outcome and preferred timeline. I’ll review the scope and confirm whether it’s a good fit.</p><Link href="/portfolio#contact">Discuss a project <ArrowUpRight size={15}/></Link></div>\n          <div className="premium-opportunity-strip">\n            <article><div className="premium-opportunity-label">FOR RECRUITERS & HIRING TEAMS</div><h3>Assess my experience and engineering work.</h3><p>Review my education, technical toolkit and documented project contributions in one place.</p><Link href="/cv">Open professional CV <ArrowUpRight size={15}/></Link></article>\n            <article><div className="premium-opportunity-label">FOR CLIENTS & COLLABORATORS</div><h3>Start with the problem you need to solve.</h3><p>Share your goals, required functionality and target timeline through the existing enquiry form.</p><Link href="/portfolio#contact">Send a project enquiry <ArrowUpRight size={15}/></Link></article>\n          </div>
+          <div className="premium-services-note"><Sparkles size={16}/><p>Have a defined requirement? Share the problem, expected outcome and preferred timeline. I’ll review the scope and confirm whether it’s a good fit.</p><Link href="/portfolio#contact">Discuss a project <ArrowUpRight size={15}/></Link></div>
+          <div className="premium-opportunity-strip">
+            <article><div className="premium-opportunity-label">FOR RECRUITERS & HIRING TEAMS</div><h3>Assess my experience and engineering work.</h3><p>Review my education, technical toolkit and documented project contributions in one place.</p><Link href="/cv">Open professional CV <ArrowUpRight size={15}/></Link></article>
+            <article><div className="premium-opportunity-label">FOR CLIENTS & COLLABORATORS</div><h3>Start with the problem you need to solve.</h3><p>Share your goals, required functionality and target timeline through the existing enquiry form.</p><Link href="/portfolio#contact">Send a project enquiry <ArrowUpRight size={15}/></Link></article>
+          </div>
         </div>
       </section>
 
@@ -152,7 +157,8 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
           <div className="premium-actions">
             {profile.email && <a className="premium-button premium-button-primary" href={"mailto:" + profile.email}><Mail size={16}/> Send an email <ArrowUpRight size={15}/></a>}
             {profile.phone && <a className="premium-button premium-button-ghost" href={"https://wa.me/" + whatsappNumber(profile.phone) + "?text=" + encodeURIComponent("Hello Emanuel, I found your portfolio and would like to connect.")} target="_blank" rel="noreferrer"><MessageCircle size={16}/> WhatsApp <ArrowUpRight size={15}/></a>}
-            <Link className="premium-button premium-button-ghost" href="/portfolio#contact">Send a project enquiry <ArrowUpRight size={15}/></Link>\n            <Link className="premium-button premium-button-ghost" href="/portfolio#contact">Internship / employment enquiry <ArrowUpRight size={15}/></Link>
+            <Link className="premium-button premium-button-ghost" href="/portfolio#contact">Send a project enquiry <ArrowUpRight size={15}/></Link>
+            <Link className="premium-button premium-button-ghost" href="/portfolio#contact">Internship / employment enquiry <ArrowUpRight size={15}/></Link>
             <Link className="premium-button premium-button-ghost" href="/cv">View my CV <ArrowUpRight size={15}/></Link>
           </div>
         </div>
