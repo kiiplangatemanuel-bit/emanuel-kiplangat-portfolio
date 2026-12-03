@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { defaultProfile, type Education, type Profile, type Project, type Skill } from "@/lib/types";
 
-const fallbackProjects: Project[] = [
+export const fallbackProjects: Project[] = [
   {
     id: "onecore-digital-hub",
     title: "OneCore Digital Hub",
