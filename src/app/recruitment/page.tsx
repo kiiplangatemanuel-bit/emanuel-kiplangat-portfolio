@@ -30,9 +30,10 @@ export default async function RecruitmentProfilePage() {
   const allProjects = [...projects, ...fallbackProjects.filter(item => !projects.some(project => project.slug === item.slug))];
   const selectedProjects = allProjects.filter(project => project.published).sort((a,b) => a.sort_order-b.sort_order);
   const primaryEducation = education[0];
-  const linkedin = "https://www.linkedin.com/in/emanuel-kirui-77abb8312/";
-  const github = "https://github.com/kiiplangatemanuel-bit";
-  const recruiterEmail = "kiiplangatemanuel@gmail.com";
+  const linkedin = profile.linkedin_url || "https://www.linkedin.com/in/emanuel-kirui-77abb8312/";
+  const github = profile.github_url || "https://github.com/kiiplangatemanuel-bit";
+  const recruiterEmail = profile.email || "kiiplangatemanuel@gmail.com";
+  const recruiterPhone = profile.phone || "+254795565529";
   const curatedLiveUrls: Record<string, string> = { "onecore-digital-hub": "https://onecorebos.vercel.app/", peachcar: "https://peachcar.vercel.app/" };
   const curatedRepositories: Record<string, string> = { "onecore-digital-hub": "https://github.com/kiiplangatemanuel-bit/onecore-digital-hub", peachcar: "https://github.com/kiiplangatemanuel-bit/peachcar" };
 
@@ -45,11 +46,11 @@ export default async function RecruitmentProfilePage() {
 
     <header className="nexora-recruitment-hero">
       <div className="nexora-recruitment-kicker">NEXORA / INTERNATIONAL GRADUATE PROFILE</div>
-      <p className="nexora-recruitment-availability">OPEN TO SUITABLE GRADUATE & ENTRY-LEVEL OPPORTUNITIES</p>
+      <p className="nexora-recruitment-availability">{(profile.availability_status || "Open to suitable graduate and entry-level opportunities").toUpperCase()}</p>
       <h1>{profile.full_name}</h1>
       <h2>Full-Stack Software Engineer</h2>
-      <p className="nexora-recruitment-lead">I build practical web applications by connecting modern user interfaces, backend services and database-driven workflows. I’m developing my engineering practice across frontend and backend technologies, with a focus on maintainable software, clear requirements and evidence-led delivery.</p>
-      <div className="nexora-recruitment-meta"><span><MapPin size={14}/> {profile.location || "Kenya"}</span><span><BookOpen size={14}/> Expected graduation: 2027</span></div>
+      <p className="nexora-recruitment-lead">I design and build practical web applications across frontend interfaces, backend services and database-driven workflows. My current direction combines React, Next.js, TypeScript, Java and Spring Boot, supported by PostgreSQL, cloud deployment and AI integration. I approach engineering through clear requirements, maintainable implementation, testing and demonstrable project evidence.</p>
+      <div className="nexora-recruitment-meta"><span><MapPin size={14}/> {profile.location || "Kenya"}</span><span><BookOpen size={14}/> BSc Information Technology · Expected 2027</span><span>Kenya &amp; international opportunities</span></div>
       <div className="nexora-recruitment-actions">
         <TrackedAnchor className="nexora-recruitment-primary" href="/cv" eventName="Recruiter CV Opened"><Download size={16}/> View / print CV</TrackedAnchor>
         <TrackedAnchor href={github} target="_blank" rel="noreferrer" eventName="Recruiter GitHub Clicked"><Github size={16}/> GitHub</TrackedAnchor>
@@ -61,12 +62,22 @@ export default async function RecruitmentProfilePage() {
       <div className="nexora-recruitment-section-title"><span>01 / PROFESSIONAL SUMMARY</span><i/></div>
       <div className="nexora-recruitment-summary">
         <h2>Full-stack foundations.<br/><em>Evidence-led engineering.</em></h2>
-        <div><p>I am a fourth-year Bachelor of Science in Information Technology student at Karatina University, expected to graduate in 2027, and an independent software developer. I build practical web applications by connecting frontend experiences, backend services and database-driven workflows. My current full-stack direction includes React, Next.js, TypeScript, Java, Spring Boot, REST APIs and PostgreSQL, with growing interests in AI integration and cloud technologies.</p><p>This profile is intended for graduate and entry-level recruitment. Technical proficiency should be assessed through the linked source repositories, project case studies and practical discussion—not inferred from technology names alone.</p></div>
+        <div><p>I am a fourth-year Bachelor of Science in Information Technology student at Karatina University, expected to graduate in 2027, and an independent software developer. I build practical web applications by connecting frontend experiences, backend services and database-driven workflows. My current full-stack direction includes React, Next.js, TypeScript, Java, Spring Boot, REST APIs and PostgreSQL, with growing interests in AI integration and cloud technologies.</p><p>I am targeting graduate and entry-level full-stack software engineering opportunities. My work is presented with clear project stages and links to case studies and source repositories so employers can assess the implementation and discuss my contributions directly.</p></div>
       </div>
     </section>
 
     <section className="nexora-recruitment-section">
-      <div className="nexora-recruitment-section-title"><span>02 / TECHNICAL DIRECTION</span><i/></div>
+      <div className="nexora-recruitment-section-title"><span>02 / OPPORTUNITY PREFERENCES</span><i/></div>
+      <div className="nexora-recruitment-preferences">
+        <article><span>OPPORTUNITY LEVEL</span><strong>Graduate &amp; entry-level</strong><p>Graduate programmes, junior full-stack roles and early-career software engineering opportunities.</p></article>
+        <article><span>TARGET MARKETS</span><strong>Kenya &amp; international</strong><p>Open to Kenyan employers and international teams recruiting early-career engineering talent.</p></article>
+        <article><span>WORK ARRANGEMENTS</span><strong>Remote · Hybrid · On-site</strong><p>Open to suitable opportunities across all three work arrangements.</p></article>
+        <article><span>RELOCATION</span><strong>Open to relocation</strong><p>Willing to discuss relocation for a suitable role and employer-supported process.</p></article>
+      </div>
+    </section>
+
+    <section className="nexora-recruitment-section">
+      <div className="nexora-recruitment-section-title"><span>03 / TECHNICAL DIRECTION</span><i/></div>
       <div className="nexora-recruitment-skills">
         {careerFocus.map(group => <article key={group.title}><h3>{group.title}</h3><div>{group.items.map(item => <span key={item}>{item}</span>)}</div></article>)}
       </div>
@@ -101,6 +112,7 @@ export default async function RecruitmentProfilePage() {
       <div><span className="nexora-recruitment-kicker">05 / RECRUITER CONTACT</span><h2>Let&apos;s discuss a graduate opportunity.</h2><p>For interviews, graduate programmes, junior roles or technical discussions, use the professional contact channels below.</p></div>
       <div className="nexora-recruitment-contact-links">
         <TrackedAnchor href={"mailto:"+recruiterEmail} eventName="Recruiter Email Clicked"><Mail size={16}/> {recruiterEmail}</TrackedAnchor>
+        {recruiterPhone && <TrackedAnchor href={"tel:"+recruiterPhone} eventName="Recruiter Phone Clicked"><MapPin size={16}/> {recruiterPhone}</TrackedAnchor>}
         <TrackedAnchor href={linkedin} target="_blank" rel="noreferrer" eventName="Recruiter LinkedIn Clicked"><Linkedin size={16}/> LinkedIn profile</TrackedAnchor>
         <TrackedAnchor href={github} target="_blank" rel="noreferrer" eventName="Recruiter GitHub Clicked"><Github size={16}/> GitHub profile</TrackedAnchor>
         <TrackedAnchor href="/#contact" eventName="Recruiter Contact Form Opened">Portfolio contact form <ArrowUpRight size={15}/></TrackedAnchor>
