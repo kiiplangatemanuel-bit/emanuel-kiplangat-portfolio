@@ -85,7 +85,7 @@ export default async function RecruitmentProfilePage() {
     </section>
 
     <section className="nexora-recruitment-section">
-      <div className="nexora-recruitment-section-title"><span>03 / ENGINEERING EVIDENCE</span><i/></div>
+      <div className="nexora-recruitment-section-title"><span>04 / ENGINEERING EVIDENCE</span><i/></div>
       <div className="nexora-recruitment-projects">
         {selectedProjects.map(project => <article key={project.slug}>
           <div className="nexora-recruitment-project-top"><span>{projectStage(project.slug)}</span><Code2 size={18}/></div>
@@ -102,14 +102,14 @@ export default async function RecruitmentProfilePage() {
     </section>
 
     <section className="nexora-recruitment-section">
-      <div className="nexora-recruitment-section-title"><span>04 / EDUCATION</span><i/></div>
+      <div className="nexora-recruitment-section-title"><span>05 / EDUCATION</span><i/></div>
       <article className="nexora-recruitment-education">
         <BookOpen size={20}/><div><h3>{primaryEducation?.qualification || "Bachelor of Science in Information Technology"}</h3><p>{primaryEducation?.institution || "Karatina University"}</p><span>{primaryEducation?.start_year || "2023"} – {primaryEducation?.end_year || "2027"} · Expected graduation 2027</span></div>
       </article>
     </section>
 
     <section className="nexora-recruitment-contact">
-      <div><span className="nexora-recruitment-kicker">05 / RECRUITER CONTACT</span><h2>Let&apos;s discuss a graduate opportunity.</h2><p>For interviews, graduate programmes, junior roles or technical discussions, use the professional contact channels below.</p></div>
+      <div><span className="nexora-recruitment-kicker">06 / RECRUITER CONTACT</span><h2>Let&apos;s discuss a graduate opportunity.</h2><p>For interviews, graduate programmes, junior roles or technical discussions, use the professional contact channels below.</p></div>
       <div className="nexora-recruitment-contact-links">
         <TrackedAnchor href={"mailto:"+recruiterEmail} eventName="Recruiter Email Clicked"><Mail size={16}/> {recruiterEmail}</TrackedAnchor>
         {recruiterPhone && <TrackedAnchor href={"tel:"+recruiterPhone} eventName="Recruiter Phone Clicked"><MapPin size={16}/> {recruiterPhone}</TrackedAnchor>}
