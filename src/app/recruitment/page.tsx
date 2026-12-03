@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, BookOpen, Code2, Download, Github, Linkedin, Mail, MapPin, ShieldCheck } from "lucide-react";
 import { fallbackProjects, getPortfolioData } from "@/lib/data";
 import "./recruitment.css";
+import TrackedAnchor from "@/components/tracked-anchor";
 
 export const metadata: Metadata = {
   title: "Graduate Full-Stack Engineering Profile",
@@ -50,9 +51,9 @@ export default async function RecruitmentProfilePage() {
       <p className="nexora-recruitment-lead">I build practical web applications by connecting modern user interfaces, backend services and database-driven workflows. I’m developing my engineering practice across frontend and backend technologies, with a focus on maintainable software, clear requirements and evidence-led delivery.</p>
       <div className="nexora-recruitment-meta"><span><MapPin size={14}/> {profile.location || "Kenya"}</span><span><BookOpen size={14}/> Expected graduation: 2027</span></div>
       <div className="nexora-recruitment-actions">
-        <Link className="nexora-recruitment-primary" href="/cv"><Download size={16}/> View / print CV</Link>
-        <a href={github} target="_blank" rel="noreferrer"><Github size={16}/> GitHub</a>
-        <a href={linkedin} target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn</a>
+        <TrackedAnchor className="nexora-recruitment-primary" href="/cv" eventName="Recruiter CV Opened"><Download size={16}/> View / print CV</TrackedAnchor>
+        <TrackedAnchor href={github} target="_blank" rel="noreferrer" eventName="Recruiter GitHub Clicked"><Github size={16}/> GitHub</TrackedAnchor>
+        <TrackedAnchor href={linkedin} target="_blank" rel="noreferrer" eventName="Recruiter LinkedIn Clicked"><Linkedin size={16}/> LinkedIn</TrackedAnchor>
       </div>
     </header>
 
@@ -80,9 +81,9 @@ export default async function RecruitmentProfilePage() {
           <h3>{project.title}</h3><p>{project.summary}</p>
           <div className="nexora-recruitment-tags">{project.technologies.slice(0,7).map(tag=><span key={tag}>{tag}</span>)}</div>
           <div className="nexora-recruitment-project-links">
-            <Link href={"/projects/"+project.slug}>Case study <ArrowUpRight size={14}/></Link>
-            {(curatedRepositories[project.slug] || project.repo_url) && <a href={curatedRepositories[project.slug] || project.repo_url} target="_blank" rel="noreferrer">Source code <Github size={14}/></a>}
-            {(curatedLiveUrls[project.slug] || project.live_url) && <a href={curatedLiveUrls[project.slug] || project.live_url} target="_blank" rel="noreferrer">Live project <ArrowUpRight size={14}/></a>}
+            <TrackedAnchor href={"/projects/"+project.slug} eventName="Recruiter Project Case Study Opened" eventProperties={{project:project.slug}}>Case study <ArrowUpRight size={14}/></TrackedAnchor>
+            {(curatedRepositories[project.slug] || project.repo_url) && <TrackedAnchor href={curatedRepositories[project.slug] || project.repo_url} target="_blank" rel="noreferrer" eventName="Recruiter Project Repository Clicked" eventProperties={{project:project.slug}}>Source code <Github size={14}/></TrackedAnchor>}
+            {(curatedLiveUrls[project.slug] || project.live_url) && <TrackedAnchor href={curatedLiveUrls[project.slug] || project.live_url} target="_blank" rel="noreferrer" eventName="Recruiter Project Live Demo Clicked" eventProperties={{project:project.slug}}>Live project <ArrowUpRight size={14}/></TrackedAnchor>}
           </div>
         </article>)}
       </div>
@@ -99,10 +100,10 @@ export default async function RecruitmentProfilePage() {
     <section className="nexora-recruitment-contact">
       <div><span className="nexora-recruitment-kicker">05 / RECRUITER CONTACT</span><h2>Let&apos;s discuss a graduate opportunity.</h2><p>For interviews, graduate programmes, junior roles or technical discussions, use the professional contact channels below.</p></div>
       <div className="nexora-recruitment-contact-links">
-        <a href={"mailto:"+recruiterEmail}><Mail size={16}/> {recruiterEmail}</a>
-        <a href={linkedin} target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn profile</a>
-        <a href={github} target="_blank" rel="noreferrer"><Github size={16}/> GitHub profile</a>
-        <Link href="/#contact">Portfolio contact form <ArrowUpRight size={15}/></Link>
+        <TrackedAnchor href={"mailto:"+recruiterEmail} eventName="Recruiter Email Clicked"><Mail size={16}/> {recruiterEmail}</TrackedAnchor>
+        <TrackedAnchor href={linkedin} target="_blank" rel="noreferrer" eventName="Recruiter LinkedIn Clicked"><Linkedin size={16}/> LinkedIn profile</TrackedAnchor>
+        <TrackedAnchor href={github} target="_blank" rel="noreferrer" eventName="Recruiter GitHub Clicked"><Github size={16}/> GitHub profile</TrackedAnchor>
+        <TrackedAnchor href="/#contact" eventName="Recruiter Contact Form Opened">Portfolio contact form <ArrowUpRight size={15}/></TrackedAnchor>
       </div>
     </section>
     <footer className="nexora-recruitment-footer"><span>NEXORA by Emanuel Kirui</span><span>Kenya · International graduate recruitment</span><Link href="/">Back to portfolio</Link></footer>
