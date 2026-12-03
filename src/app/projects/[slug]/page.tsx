@@ -16,7 +16,15 @@ async function getProject(slug: string): Promise<Project | null> {
     try {
       const supabase = await createClient();
       const { data } = await supabase.from("portfolio_projects").select("*").eq("slug", slug).eq("published", true).maybeSingle();
-      if (data) return data as Project;
+      if (data) {
+        const curated = fallbackProjects.find(project => project.slug === slug);
+        return {
+          ...curated,
+          ...data,
+          architecture_summary: data.architecture_summary ?? curated?.architecture_summary,
+          evidence_notes: data.evidence_notes ?? curated?.evidence_notes
+        } as Project;
+      }
     } catch { /* Preserve the existing local fallback when Supabase is unavailable. */ }
   }
   const { projects } = await getPortfolioData();
