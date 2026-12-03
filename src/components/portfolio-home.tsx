@@ -45,8 +45,8 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
       <section className="premium-hero" id="home">
         <div className="premium-container premium-hero-grid">
           <div className="premium-hero-copy">
-            <div className="premium-overline"><span className="premium-pulse"/> INDEPENDENT SOFTWARE DEVELOPER <span className="overline-divider"/> KENYA</div>
-            <h1>Turning complex ideas into <span>useful software.</span></h1>
+            <div className="premium-overline"><span className="premium-pulse"/> NEXORA <span className="overline-divider"/> SOFTWARE ENGINEERING <span className="overline-divider"/> KENYA</div>
+            <h1>Engineering ideas into <span>useful software.</span></h1>
             <p className="premium-lead">{profile.bio}</p>
             <div className="premium-actions">
               <a className="premium-button premium-button-primary" href="#work">Explore selected work <ArrowUpRight size={17}/></a>
