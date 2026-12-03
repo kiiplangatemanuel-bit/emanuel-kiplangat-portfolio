@@ -32,25 +32,40 @@ export default async function AdminDashboard({searchParams}:{searchParams:Promis
     </nav>
     {params.updated && <p className="notice" role="status">Changes saved successfully.</p>}
 
-    <section className="admin-panel" id="profile">
-      <div className="section-kicker">01 / Identity</div><h2>Profile and contact</h2><p className="muted">This information appears on your public portfolio.</p>
-      <form action={saveProfile} className="form">
-        <div className="grid">
-          <label className="field">Full name<input name="full_name" required defaultValue={p.full_name}/></label>
-          <label className="field">Professional headline<input name="headline" defaultValue={p.headline}/></label>
-          <label className="field">Location<input name="location" defaultValue={p.location}/></label>
-          <label className="field">Availability status<input name="availability_status" defaultValue={p.availability_status ?? "Open to internships and collaboration"}/></label>
-          <label className="field">Website URL<input name="website_url" type="url" defaultValue={p.website_url ?? ""}/></label>
-          <label className="field">Public email<input name="email" type="email" defaultValue={p.email}/></label>
-          <label className="field">Phone number<input name="phone" type="tel" defaultValue={p.phone}/></label>
-          <label className="field">Profile image URL<input name="avatar_url" type="url" defaultValue={p.avatar_url}/></label>
-          <label className="field">GitHub URL<input name="github_url" type="url" defaultValue={p.github_url}/></label>
-          <label className="field">LinkedIn URL<input name="linkedin_url" type="url" defaultValue={p.linkedin_url}/></label>
+    <section className="admin-panel profile-admin-panel" id="profile">
+      <div className="section-kicker">01 / Identity</div><h2>Your professional profile</h2><p className="muted">Shape the first impression clients, recruiters and collaborators get when they visit your website. These fields update the public homepage and CV page.</p>
+      <div className="profile-admin-layout">
+        <aside className="profile-preview-panel">
+          <div className="profile-preview-top"><span className="profile-preview-label">PUBLIC PROFILE PREVIEW</span><span className="profile-preview-status"><i/> {p.availability_status || "Availability not set"}</span></div>
+          <div className="profile-preview-identity">
+            <div className="profile-preview-avatar">{p.avatar_url ? <img src={p.avatar_url} alt="" /> : <span>{p.full_name.split(" ").map(part=>part[0]).slice(0,2).join("")}</span>}</div>
+            <div><h3>{p.full_name}</h3><p>{p.headline || "Add a professional headline"}</p><small>{p.location || "Add your location"}</small></div>
+          </div>
+          <p className="profile-preview-bio">{p.bio || "Your biography will appear here once you add it."}</p>
+          <div className="profile-preview-links"><span>{p.email ? "Email added" : "Email missing"}</span><span>{p.github_url ? "GitHub linked" : "GitHub missing"}</span><span>{p.linkedin_url ? "LinkedIn linked" : "LinkedIn optional"}</span><span>{p.resume_url ? "CV uploaded" : "CV not uploaded"}</span></div>
+          <p className="profile-preview-note">Preview uses the currently saved profile. Save changes to publish your edits.</p>
+        </aside>
+        <div className="profile-editor">
+          <form action={saveProfile} className="form">
+            <div className="profile-form-heading"><h3>Identity and positioning</h3><p>Use a clear title and a concise, specific introduction.</p></div>
+            <div className="grid">
+              <label className="field">Full name<input name="full_name" required defaultValue={p.full_name} autoComplete="name"/></label>
+              <label className="field">Professional headline<input name="headline" maxLength={120} defaultValue={p.headline} placeholder="Independent Software Developer · Java · AI · Cloud"/><small>Role first, then your strongest specializations.</small></label>
+              <label className="field">Location<input name="location" defaultValue={p.location} placeholder="Kenya"/></label>
+              <label className="field">Availability status<input name="availability_status" maxLength={100} defaultValue={p.availability_status ?? "Available for freelance projects and collaborations"}/></label>
+              <label className="field">Website URL<input name="website_url" type="url" defaultValue={p.website_url ?? ""} placeholder="https://your-domain.com"/></label>
+              <label className="field">Public email<input name="email" type="email" defaultValue={p.email} autoComplete="email"/></label>
+              <label className="field">Phone / WhatsApp<input name="phone" type="tel" defaultValue={p.phone} autoComplete="tel"/></label>
+              <label className="field">Profile image URL<input name="avatar_url" type="url" defaultValue={p.avatar_url} placeholder="Or upload a photo below"/></label>
+              <label className="field">GitHub URL<input name="github_url" type="url" defaultValue={p.github_url} placeholder="https://github.com/username"/></label>
+              <label className="field">LinkedIn URL<input name="linkedin_url" type="url" defaultValue={p.linkedin_url} placeholder="https://linkedin.com/in/username"/></label>
+            </div>
+            <label className="field">Professional biography<textarea name="bio" rows={6} maxLength={900} defaultValue={p.bio} placeholder="Describe the work you do, the problems you solve and the technologies you use."/><small>Aim for 80–140 words. Be specific and use first person.</small></label>
+            <div className="profile-editor-actions"><button className="btn primary">Save profile</button><span>Changes are saved to your existing Supabase profile record.</span></div>
+          </form>
+          <ProfileImageUpload currentUrl={p.avatar_url ?? ""} initials={p.full_name.split(" ").map(part=>part[0]).slice(0,2).join("")}/>
         </div>
-        <label className="field">Biography<textarea name="bio" defaultValue={p.bio}/></label>
-        <button className="btn primary">Save profile</button>
-      </form>
-      <ProfileImageUpload currentUrl={p.avatar_url ?? ""}/>
+      </div>
     </section>
 
     <section className="admin-panel" id="resume">
