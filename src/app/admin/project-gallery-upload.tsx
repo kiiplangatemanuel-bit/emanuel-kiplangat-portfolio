@@ -41,9 +41,6 @@ export default function ProjectGalleryUpload({projectId,currentUrls,currentCover
     finally{setBusy(false);}
   }
 
-  const [busy,setBusy]=useState(false);
-  const [message,setMessage]=useState("");
-  const [error,setError]=useState("");
   function choose(event:ChangeEvent<HTMLInputElement>){
     const selected=Array.from(event.target.files??[]);
     setError("");setMessage("");
