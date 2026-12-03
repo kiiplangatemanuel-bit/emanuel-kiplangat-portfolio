@@ -7,7 +7,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {url:base,lastModified:new Date()},
     {url:base+"/portfolio",lastModified:new Date()},
     {url:base+"/blog",lastModified:new Date()},
-    {url:base+"/cv",lastModified:new Date()}
+    {url:base+"/cv",lastModified:new Date()},
+    {url:base+"/recruitment",lastModified:new Date()},
+    {url:base+"/opportunities",lastModified:new Date()}
   ];
   if(process.env.NEXT_PUBLIC_SUPABASE_URL&&process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY){
     try{

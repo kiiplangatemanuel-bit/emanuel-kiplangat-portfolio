@@ -690,3 +690,12 @@ h1 { font-size:clamp(46px,6.4vw,78px); line-height:1.04; letter-spacing:-.075em;
 .nexora-evidence-grid a{display:inline-flex;align-items:center;gap:5px;color:#8bb8ff;font-size:10px;font-weight:750}
 .nexora-evidence-grid a:hover{color:#c6a66b}
 @media(max-width:760px){.premium-github-wrap .github-section{padding:55px 20px}.nexora-evidence-grid{grid-template-columns:1fr}.nexora-evidence-grid article{padding:17px}}
+
+
+/* NEXORA recruiter conversion — CV opportunity preferences */
+.cv-opportunity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.cv-opportunity-grid article{display:flex;flex-direction:column;gap:7px;padding:18px;border:1px solid var(--p-line,rgba(178,197,222,.16));background:rgba(17,29,45,.55)}
+.cv-opportunity-grid strong{font-size:12px;color:var(--p-ink,#eaf0f8)}
+.cv-opportunity-grid span{font-size:11px;line-height:1.7;color:var(--p-muted,#9aa9bc)}
+.cv-opportunity-preferences .btn{display:inline-flex;align-items:center;gap:8px;margin-top:6px}
+@media(max-width:640px){.cv-opportunity-grid{grid-template-columns:1fr}}
