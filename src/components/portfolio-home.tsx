@@ -1,0 +1,150 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Cloud, Code2, Database, Github, Linkedin, Mail, MapPin, MessageCircle, Sparkles } from "lucide-react";
+import type { Education, Profile, Project, Skill } from "@/lib/types";
+
+type Props = { profile: Profile; projects: Project[]; skills: Skill[]; education: Education[] };
+
+function whatsappNumber(phone: string) {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.startsWith("0")) return "254" + digits.slice(1);
+  if (digits.startsWith("254")) return digits;
+  if (digits.startsWith("7") || digits.startsWith("1")) return "254" + digits;
+  return digits;
+}
+
+const focusAreas = [
+  { icon: Code2, title: "Web applications", copy: "Modern, responsive experiences designed around real user needs." },
+  { icon: Braces, title: "Backend engineering", copy: "Java, Spring Boot, APIs and maintainable business logic." },
+  { icon: Database, title: "Data & platforms", copy: "Reliable PostgreSQL data models, integrations and workflows." },
+  { icon: Cloud, title: "AI & cloud", copy: "Useful AI capabilities and cloud-ready software foundations." }
+];
+
+export default function PortfolioHome({ profile, projects, skills, education }: Props) {
+  const initials = profile.full_name.split(" ").map(part => part[0]).slice(0, 2).join("");
+  const groups = skills.reduce<Record<string, Skill[]>>((result, skill) => {
+    (result[skill.category || "Technology"] ??= []).push(skill);
+    return result;
+  }, {});
+  const featured = projects.filter(project => project.featured).slice(0, 3);
+  const selectedProjects = featured.length ? featured : projects.slice(0, 3);
+
+  return (
+    <main className="premium-home">
+      <header className="premium-header">
+        <div className="premium-container premium-nav">
+          <Link className="premium-brand" href="/" aria-label="Kiplangat Software Solutions home">K<span>.</span>S<span className="brand-word">S</span></Link>
+          <nav className="premium-nav-links" aria-label="Main navigation">
+            <a href="#about">About</a><a href="#work">Projects</a><a href="#expertise">Expertise</a><a href="#education">Education</a>
+            <Link href="/blog">Journal</Link><Link href="/cv">CV</Link>
+          </nav>
+          <a className="premium-nav-cta" href="#contact">Let’s talk <ArrowUpRight size={15}/></a>
+        </div>
+      </header>
+
+      <section className="premium-hero" id="home">
+        <div className="premium-container premium-hero-grid">
+          <div className="premium-hero-copy">
+            <div className="premium-overline"><span className="premium-pulse"/> INDEPENDENT SOFTWARE DEVELOPER <span className="overline-divider"/> KENYA</div>
+            <h1>Turning complex ideas into <span>useful software.</span></h1>
+            <p className="premium-lead">{profile.bio}</p>
+            <div className="premium-actions">
+              <a className="premium-button premium-button-primary" href="#work">Explore selected work <ArrowUpRight size={17}/></a>
+              <a className="premium-button premium-button-ghost" href="#contact">Start a conversation <ArrowRight size={16}/></a>
+            </div>
+            <div className="premium-hero-meta">
+              <span><MapPin size={14}/>{profile.location || "Kenya"}</span>
+              <span><Sparkles size={14}/>{profile.availability_status || "Open to opportunities and collaboration"}</span>
+            </div>
+          </div>
+          <div className="premium-hero-art" aria-label={profile.full_name + " profile"}>
+            <div className="hero-art-grid"/>
+            <div className="hero-art-orbit orbit-a"/><div className="hero-art-orbit orbit-b"/>
+            <div className="hero-code-card">
+              <div className="hero-code-top"><span/><span/><span/><small>developer.profile</small></div>
+              <div className="hero-code-body">
+                <div className="code-muted">01 <span>const</span> developer = {"{"}</div>
+                <div className="code-line">02&nbsp;&nbsp; name: <b>&quot;{profile.full_name}&quot;</b>,</div>
+                <div className="code-line">03&nbsp;&nbsp; focus: <b>&quot;Backend + AI&quot;</b>,</div>
+                <div className="code-line">04&nbsp;&nbsp; build: <b>&quot;Useful things&quot;</b>,</div>
+                <div className="code-muted">05 {"}"};</div>
+                <div className="code-cursor">▍</div>
+              </div>
+              <div className="hero-code-bottom"><span className="premium-pulse"/> AVAILABLE FOR SELECT PROJECTS</div>
+            </div>
+            <div className="hero-avatar-wrap">
+              {profile.avatar_url ? <Image src={profile.avatar_url} alt={profile.full_name} width={112} height={112} unoptimized/> : <span>{initials}</span>}
+            </div>
+            <div className="hero-floating-label label-one"><Code2 size={15}/> Build with purpose</div>
+            <div className="hero-floating-label label-two"><Cloud size={15}/> Java · AI · Cloud</div>
+          </div>
+        </div>
+        <a className="premium-scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={14}/></a>
+      </section>
+
+      <section className="premium-section premium-about" id="about">
+        <div className="premium-container">
+          <div className="premium-section-heading"><span className="premium-section-index">01 / ABOUT</span><span className="premium-section-rule"/></div>
+          <div className="premium-about-grid">
+            <h2>Engineering with curiosity.<br/><span>Building with intention.</span></h2>
+            <div className="premium-about-copy"><p>I’m <strong>{profile.full_name}</strong>, founder of Kiplangat Software Solutions. I enjoy turning practical challenges into clear, dependable digital experiences.</p><p>My work and learning focus on backend engineering, full-stack applications, data systems and thoughtful AI integration. I value clean architecture, useful outcomes and continuous improvement.</p>
+              <div className="premium-socials">
+                {profile.github_url && <a href={profile.github_url} target="_blank" rel="noreferrer"><Github size={16}/> GitHub <ArrowUpRight size={13}/></a>}
+                {profile.linkedin_url && <a href={profile.linkedin_url} target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn <ArrowUpRight size={13}/></a>}
+                {profile.email && <a href={"mailto:" + profile.email}><Mail size={16}/> Email <ArrowUpRight size={13}/></a>}
+              </div>
+            </div>
+          </div>
+          <div className="premium-focus-grid">
+            {focusAreas.map((item, index) => { const Icon = item.icon; return <article className="premium-focus-card" key={item.title}><div className="focus-card-top"><Icon size={20}/><span>0{index + 1}</span></div><h3>{item.title}</h3><p>{item.copy}</p></article>; })}
+          </div>
+        </div>
+      </section>
+
+      <section className="premium-section premium-work" id="work">
+        <div className="premium-container">
+          <div className="premium-section-heading"><span className="premium-section-index">02 / SELECTED WORK</span><span className="premium-section-rule"/><Link href="/portfolio">View complete portfolio <ArrowUpRight size={15}/></Link></div>
+          <div className="premium-work-intro"><h2>Selected projects<span>.</span></h2><p>A closer look at products, experiments and engineering work in progress. Each project is presented with its real status and available evidence.</p></div>
+          <div className="premium-project-grid">
+            {selectedProjects.map((project, index) => <article className="premium-project-card" key={project.id}>
+              <div className={"premium-project-visual project-visual-" + (index % 3)}>
+                {project.image_url ? <Image src={project.image_url} alt={project.title + " project screenshot"} fill sizes="(max-width: 760px) 100vw, 50vw" unoptimized className="premium-project-image"/> : <div className="project-placeholder-ui"><div className="placeholder-ui-top"><i/><i/><i/><span>{project.slug}</span></div><div className="placeholder-ui-content"><div className="placeholder-ui-sidebar"/><div className="placeholder-ui-main"><b>{project.title}</b><span/><span/><div className="placeholder-ui-blocks"><i/><i/><i/></div></div></div></div>}
+                <span className="premium-project-number">0{index + 1}</span>
+              </div>
+              <div className="premium-project-info"><div className="premium-project-kicker">{project.featured ? "FEATURED PROJECT" : "SELECTED PROJECT"}</div><h3>{project.title}</h3><p>{project.summary}</p><div className="premium-tags">{project.technologies?.slice(0, 5).map(tag => <span key={tag}>{tag}</span>)}</div><div className="premium-project-links"><Link href={"/projects/" + project.slug}>Read case study <ArrowUpRight size={15}/></Link>{project.live_url && <a href={project.live_url} target="_blank" rel="noreferrer">Live project <ArrowUpRight size={15}/></a>}</div></div>
+            </article>)}
+            {selectedProjects.length === 0 && <div className="premium-empty-work"><h3>Project stories are taking shape.</h3><p>New work will appear here as it is documented and published.</p></div>}
+          </div>
+        </div>
+      </section>
+
+      <section className="premium-section premium-expertise" id="expertise">
+        <div className="premium-container">
+          <div className="premium-section-heading"><span className="premium-section-index">03 / TOOLKIT</span><span className="premium-section-rule"/></div>
+          <div className="premium-work-intro"><h2>Tools for thoughtful<br/><span>problem solving.</span></h2><p>A growing toolkit shaped by practical projects, coursework and continuous experimentation. Proficiency labels reflect an honest self-assessment.</p></div>
+          {Object.keys(groups).length > 0 ? <div className="premium-skills-grid">{Object.entries(groups).map(([group, items]) => <article className="premium-skill-group" key={group}><h3>{group}</h3><div className="premium-skill-list">{items.map(skill => <div className="premium-skill-item" key={skill.id}><span>{skill.name}</span>{skill.proficiency && <small>{skill.proficiency}</small>}</div>)}</div></article>)}</div> : <p className="premium-empty-note">The skills list is being updated.</p>}
+        </div>
+      </section>
+
+      <section className="premium-section premium-education" id="education">
+        <div className="premium-container">
+          <div className="premium-section-heading"><span className="premium-section-index">04 / EDUCATION</span><span className="premium-section-rule"/></div>
+          <div className="premium-education-grid"><h2>Learning is part<br/>of the <span>work.</span></h2><div className="premium-education-list">{education.map(item => <article key={item.id}><span>{item.start_year || "—"} — {item.end_year || "Present"}</span><div><h3>{item.qualification}</h3><p>{item.institution}</p>{item.details && <small>{item.details}</small>}</div><ArrowUpRight size={17}/></article>)}</div></div>
+        </div>
+      </section>
+
+      <section className="premium-contact" id="contact">
+        <div className="premium-container premium-contact-inner"><div className="premium-section-index">05 / LET’S CONNECT</div><h2>Have a problem worth<br/><span>solving?</span></h2><p>Let’s talk about your idea, your business or the next product you want to bring to life.</p>
+          <div className="premium-actions">
+            {profile.email && <a className="premium-button premium-button-primary" href={"mailto:" + profile.email}><Mail size={16}/> Send an email <ArrowUpRight size={15}/></a>}
+            {profile.phone && <a className="premium-button premium-button-ghost" href={"https://wa.me/" + whatsappNumber(profile.phone) + "?text=" + encodeURIComponent("Hello Emanuel, I found your portfolio and would like to connect.")} target="_blank" rel="noreferrer"><MessageCircle size={16}/> WhatsApp <ArrowUpRight size={15}/></a>}
+            {!profile.email && !profile.phone && <Link className="premium-button premium-button-primary" href="/portfolio#contact">Open contact form <ArrowUpRight size={15}/></Link>}
+            <Link className="premium-button premium-button-ghost" href="/cv">View my CV <ArrowUpRight size={15}/></Link>
+          </div>
+        </div>
+      </section>
+
+      <footer className="premium-footer"><div className="premium-container premium-footer-inner"><Link className="premium-brand" href="/">K<span>.</span>S<span className="brand-word">S</span></Link><span>© {new Date().getFullYear()} Kiplangat Software Solutions · Built by {profile.full_name}</span><a href="#home">Back to top ↑</a></div></footer>
+    </main>
+  );
+}
