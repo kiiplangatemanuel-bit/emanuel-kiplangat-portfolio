@@ -39,9 +39,9 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
           <Link className="premium-brand nexora-brand" href="/" aria-label="NEXORA by Emanuel Kirui home"><span className="nexora-mark" aria-hidden="true">N</span><span className="nexora-word">NEXORA</span><small>by Emanuel Kirui</small></Link>
           <nav className="premium-nav-links" aria-label="Main navigation">
             <a href="#about">About</a><a href="#work">Projects</a><a href="#services">Services</a><a href="#expertise">Expertise</a><a href="#education">Education</a>
-            <Link href="/blog">Journal</Link><Link href="/cv">CV</Link>
+            <Link href="/blog">Journal</Link><Link href="/cv">CV</Link><Link href="/opportunities">Opportunity kits</Link>
           </nav>
-          <div className="premium-nav-actions"><Link className="premium-nav-cv" href="/cv">For recruiters · CV</Link><a className="premium-nav-cta" href="#contact">Discuss a project <ArrowUpRight size={15}/></a></div>
+          <div className="premium-nav-actions"><Link className="premium-nav-cv" href="/opportunities">Opportunity kits</Link><Link className="premium-nav-cv" href="/cv">For recruiters · CV</Link><a className="premium-nav-cta" href="#contact">Discuss a project <ArrowUpRight size={15}/></a></div>
         </div>
       </header>
 
