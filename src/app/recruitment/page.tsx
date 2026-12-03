@@ -97,7 +97,7 @@ export default async function RecruitmentProfilePage() {
     </section>
 
     <section className="nexora-recruitment-contact">
-      <div><span className="nexora-recruitment-kicker">05 / RECRUITER CONTACT</span><h2>Let's discuss a graduate opportunity.</h2><p>For interviews, graduate programmes, junior roles or technical discussions, use the professional contact channels below.</p></div>
+      <div><span className="nexora-recruitment-kicker">05 / RECRUITER CONTACT</span><h2>Let&apos;s discuss a graduate opportunity.</h2><p>For interviews, graduate programmes, junior roles or technical discussions, use the professional contact channels below.</p></div>
       <div className="nexora-recruitment-contact-links">
         <a href={"mailto:"+recruiterEmail}><Mail size={16}/> {recruiterEmail}</a>
         <a href={linkedin} target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn profile</a>
