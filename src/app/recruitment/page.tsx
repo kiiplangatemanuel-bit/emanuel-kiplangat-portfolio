@@ -1,0 +1,108 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft, ArrowUpRight, BookOpen, Code2, Download, Github, Linkedin, Mail, MapPin, ShieldCheck } from "lucide-react";
+import { fallbackProjects, getPortfolioData } from "@/lib/data";
+import "./recruitment.css";
+
+export const metadata: Metadata = {
+  title: "Graduate Full-Stack Engineering Profile",
+  description: "Recruiter-focused profile, education, engineering evidence and contact details for Emanuel Kirui."
+};
+export const dynamic = "force-dynamic";
+
+const careerFocus = [
+  { title: "Frontend", items: ["React", "Next.js", "TypeScript", "Responsive interfaces"] },
+  { title: "Backend", items: ["Java", "Spring Boot", "REST API design", "Server-side application logic"] },
+  { title: "Data & delivery", items: ["PostgreSQL", "Supabase", "Relational data", "Cloud deployment"] },
+  { title: "Emerging focus", items: ["AI integration", "Cloud engineering", "Automated testing"] }
+];
+
+function projectStage(slug: string) {
+  if (slug === "onecore-digital-hub") return "In development";
+  if (slug === "peachcar") return "Live website · Public inventory pending";
+  if (slug === "civictrack-kenya") return "Academic proposal";
+  return "Project status described in its case study";
+}
+
+export default async function RecruitmentProfilePage() {
+  const { profile, education, skills, projects } = await getPortfolioData();
+  const allProjects = [...projects, ...fallbackProjects.filter(item => !projects.some(project => project.slug === item.slug))];
+  const selectedProjects = allProjects.filter(project => project.published).sort((a,b) => a.sort_order-b.sort_order);
+  const primaryEducation = education[0];
+  const linkedin = profile.linkedin_url || "https://www.linkedin.com/in/emanuel-kirui-77abb8312/";
+  const github = profile.github_url || "https://github.com/kiiplangatemanuel-bit";
+
+  return <main className="nexora-recruitment">
+    <nav className="nexora-recruitment-nav">
+      <Link href="/opportunities"><ArrowLeft size={15}/> Opportunity desk</Link>
+      <Link href="/"><strong>NEXORA</strong><small>by Emanuel Kirui</small></Link>
+      <Link href="/cv">Full CV <ArrowUpRight size={14}/></Link>
+    </nav>
+
+    <header className="nexora-recruitment-hero">
+      <div className="nexora-recruitment-kicker">NEXORA / INTERNATIONAL GRADUATE PROFILE</div>
+      <p className="nexora-recruitment-availability">OPEN TO SUITABLE GRADUATE & ENTRY-LEVEL OPPORTUNITIES</p>
+      <h1>{profile.full_name}</h1>
+      <h2>Full-Stack Software Engineer</h2>
+      <p className="nexora-recruitment-lead">I build practical web applications by connecting modern user interfaces, backend services and database-driven workflows. I’m developing my engineering practice across frontend and backend technologies, with a focus on maintainable software, clear requirements and evidence-led delivery.</p>
+      <div className="nexora-recruitment-meta"><span><MapPin size={14}/> {profile.location || "Kenya"}</span><span><BookOpen size={14}/> Expected graduation: 2027</span></div>
+      <div className="nexora-recruitment-actions">
+        <Link className="nexora-recruitment-primary" href="/cv"><Download size={16}/> View / print CV</Link>
+        <a href={github} target="_blank" rel="noreferrer"><Github size={16}/> GitHub</a>
+        <a href={linkedin} target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn</a>
+        {profile.email && <a href={"mailto:"+profile.email}><Mail size={16}/> Email</a>}
+      </div>
+    </header>
+
+    <section className="nexora-recruitment-section">
+      <div className="nexora-recruitment-section-title"><span>01 / PROFESSIONAL SUMMARY</span><i/></div>
+      <div className="nexora-recruitment-summary">
+        <h2>Full-stack foundations.<br/><em>Evidence-led engineering.</em></h2>
+        <div><p>{profile.bio}</p><p>This profile is intended for graduate and entry-level recruitment. Technical proficiency should be assessed through the linked source repositories, project case studies and practical discussion—not inferred from technology names alone.</p></div>
+      </div>
+    </section>
+
+    <section className="nexora-recruitment-section">
+      <div className="nexora-recruitment-section-title"><span>02 / TECHNICAL DIRECTION</span><i/></div>
+      <div className="nexora-recruitment-skills">
+        {careerFocus.map(group => <article key={group.title}><h3>{group.title}</h3><div>{group.items.map(item => <span key={item}>{item}</span>)}</div></article>)}
+      </div>
+      {skills.length > 0 && <p className="nexora-recruitment-note">CMS-managed skills currently published on the portfolio: {skills.map(skill => skill.name + (skill.proficiency ? " ("+skill.proficiency+")" : "")).join(" · ")}.</p>}
+    </section>
+
+    <section className="nexora-recruitment-section">
+      <div className="nexora-recruitment-section-title"><span>03 / ENGINEERING EVIDENCE</span><i/></div>
+      <div className="nexora-recruitment-projects">
+        {selectedProjects.map(project => <article key={project.slug}>
+          <div className="nexora-recruitment-project-top"><span>{projectStage(project.slug)}</span><Code2 size={18}/></div>
+          <h3>{project.title}</h3><p>{project.summary}</p>
+          <div className="nexora-recruitment-tags">{project.technologies.slice(0,7).map(tag=><span key={tag}>{tag}</span>)}</div>
+          <div className="nexora-recruitment-project-links">
+            <Link href={"/projects/"+project.slug}>Case study <ArrowUpRight size={14}/></Link>
+            {project.repo_url && <a href={project.repo_url} target="_blank" rel="noreferrer">Source code <Github size={14}/></a>}
+            {project.live_url && <a href={project.live_url} target="_blank" rel="noreferrer">Live project <ArrowUpRight size={14}/></a>}
+          </div>
+        </article>)}
+      </div>
+      <p className="nexora-recruitment-note"><ShieldCheck size={15}/> Project stages are stated explicitly. OneCore is in development, Peachcar’s public inventory is pending, and CivicTrack Kenya remains an academic proposal.</p>
+    </section>
+
+    <section className="nexora-recruitment-section">
+      <div className="nexora-recruitment-section-title"><span>04 / EDUCATION</span><i/></div>
+      <article className="nexora-recruitment-education">
+        <BookOpen size={20}/><div><h3>{primaryEducation?.qualification || "Bachelor of Science in Information Technology"}</h3><p>{primaryEducation?.institution || "Karatina University"}</p><span>{primaryEducation?.start_year || "2023"} – {primaryEducation?.end_year || "2027"} · Expected graduation 2027</span></div>
+      </article>
+    </section>
+
+    <section className="nexora-recruitment-contact">
+      <div><span className="nexora-recruitment-kicker">05 / RECRUITER CONTACT</span><h2>Let's discuss a graduate opportunity.</h2><p>For interviews, graduate programmes, junior roles or technical discussions, use the professional contact channels below.</p></div>
+      <div className="nexora-recruitment-contact-links">
+        {profile.email && <a href={"mailto:"+profile.email}><Mail size={16}/> {profile.email}</a>}
+        <a href={linkedin} target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn profile</a>
+        <a href={github} target="_blank" rel="noreferrer"><Github size={16}/> GitHub profile</a>
+        <Link href="/#contact">Portfolio contact form <ArrowUpRight size={15}/></Link>
+      </div>
+    </section>
+    <footer className="nexora-recruitment-footer"><span>NEXORA by Emanuel Kirui</span><span>Kenya · International graduate recruitment</span><Link href="/">Back to portfolio</Link></footer>
+  </main>;
+}
