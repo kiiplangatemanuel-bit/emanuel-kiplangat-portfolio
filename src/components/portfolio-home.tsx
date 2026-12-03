@@ -41,20 +41,20 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
             <a href="#about">About</a><a href="#work">Projects</a><a href="#services">Services</a><a href="#expertise">Expertise</a><a href="#education">Education</a>
             <Link href="/blog">Journal</Link><Link href="/cv">CV</Link><Link href="/opportunities">Opportunity kits</Link>
           </nav>
-          <div className="premium-nav-actions"><Link className="premium-nav-cv" href="/opportunities">Opportunity kits</Link><Link className="premium-nav-cv" href="/cv">For recruiters · CV</Link><a className="premium-nav-cta" href="#contact">Discuss a project <ArrowUpRight size={15}/></a></div>
+          <div className="premium-nav-actions"><Link className="premium-nav-cv" href="/opportunities">Opportunity kits</Link><Link className="premium-nav-cv" href="/recruitment">For recruiters · Profile</Link><a className="premium-nav-cta" href="#contact">Discuss a project <ArrowUpRight size={15}/></a></div>
         </div>
       </header>
 
       <section className="premium-hero" id="home">
         <div className="premium-container premium-hero-grid">
           <div className="premium-hero-copy">
-            <div className="premium-overline"><span className="premium-pulse"/> NEXORA <span className="overline-divider"/> SOFTWARE ENGINEERING <span className="overline-divider"/> KENYA</div>
+            <div className="premium-overline"><span className="premium-pulse"/> NEXORA <span className="overline-divider"/> FULL-STACK SOFTWARE ENGINEERING <span className="overline-divider"/> KENYA</div>
             <h1>Engineering ideas into <span>useful software.</span></h1>
             <p className="premium-lead">{profile.bio}</p>
             <div className="premium-actions">
               <a className="premium-button premium-button-primary" href="#work">Explore selected work <ArrowUpRight size={17}/></a>
               <a className="premium-button premium-button-ghost" href="#contact">Discuss a project <ArrowRight size={16}/></a>
-              <Link className="premium-button premium-button-ghost" href="/cv">Recruiters · View CV <ArrowUpRight size={16}/></Link>
+              <Link className="premium-button premium-button-ghost" href="/recruitment">Graduate recruiters · View profile <ArrowUpRight size={16}/></Link>
             </div>
             <div className="premium-hero-meta">
               <span><MapPin size={14}/>{profile.location || "Kenya"}</span>
@@ -69,7 +69,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
               <div className="hero-code-body">
                 <div className="code-muted">01 <span>const</span> developer = {"{"}</div>
                 <div className="code-line">02&nbsp;&nbsp; name: <b>&quot;{profile.full_name}&quot;</b>,</div>
-                <div className="code-line">03&nbsp;&nbsp; focus: <b>&quot;Backend + AI&quot;</b>,</div>
+                <div className="code-line">03&nbsp;&nbsp; focus: <b>&quot;Full-stack engineering&quot;</b>,</div>
                 <div className="code-line">04&nbsp;&nbsp; build: <b>&quot;Useful things&quot;</b>,</div>
                 <div className="code-muted">05 {"}"};</div>
                 <div className="code-cursor">▍</div>
@@ -80,7 +80,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
               {profile.avatar_url ? <Image src={profile.avatar_url} alt={profile.full_name} width={112} height={112} unoptimized/> : <span>{initials}</span>}
             </div>
             <div className="hero-floating-label label-one"><Code2 size={15}/> Build with purpose</div>
-            <div className="hero-floating-label label-two"><Cloud size={15}/> Java · AI · Cloud</div>
+            <div className="hero-floating-label label-two"><Cloud size={15}/> React · Java · Cloud</div>
           </div>
         </div>
         <a className="premium-scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={14}/></a>
