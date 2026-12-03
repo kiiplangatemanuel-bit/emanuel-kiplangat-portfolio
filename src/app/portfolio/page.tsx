@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin, Sparkles, BriefcaseBusiness, Award, BookOpen, Code2 } from "lucide-react";
 import { getPortfolioData } from "@/lib/data";
@@ -9,6 +10,7 @@ import GithubShowcase from "@/components/github-showcase";
 import ContactForm from "@/components/contact-form";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Portfolio & Enquiries", description: "Explore the engineering projects, skills and professional background of Emanuel Kirui. Contact NEXORA for opportunities and project enquiries." };
 
 export default async function HomePage() {
   const { profile, projects, skills, education } = await getPortfolioData();
@@ -42,17 +44,17 @@ export default async function HomePage() {
 
   return <main><div className="site-shell">
     <nav className="nav" aria-label="Main navigation">
-      <a className="brand" href="#home" aria-label={profile.full_name + " home"}>EK<span>.</span></a>
+      <Link className="brand nexora-legacy-brand" href="/" aria-label="NEXORA by Emanuel Kirui home"><span className="nexora-mark">N</span><span>NEXORA</span><small>by Emanuel Kirui</small></Link>
       <div className="navlinks">
-        <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a><Link href="/blog">Blog</Link>
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a><Link href="/blog">Journal</Link><Link href="/cv">CV</Link>
       </div>
-      <div className="nav-actions"><ThemeToggle/><a className="nav-cta" href="#contact">Let’s talk <ArrowUpRight size={15}/></a></div>
+      <div className="nav-actions"><ThemeToggle/><a className="nav-cta" href="#contact">Send an enquiry <ArrowUpRight size={15}/></a></div>
     </nav>
 
     <section className="hero" id="home">
       <div className="hero-copy">
-        <div className="eyebrow"><span className="status-dot"/> Information Technology undergraduate · Kenya</div>
-        <h1>Building digital products that <span className="gradient-text">solve real problems.</span></h1>
+        <div className="eyebrow"><span className="status-dot"/> NEXORA / SOFTWARE ENGINEERING · KENYA</div>
+        <h1>Engineering ideas into <span className="gradient-text">useful software.</span></h1>
         <p className="hero-lead">{profile.bio}</p>
         <div className="actions">
           <a className="btn primary" href="#projects">Explore my work <ArrowUpRight size={17}/></a>
@@ -75,7 +77,7 @@ export default async function HomePage() {
 
     <section className="intro-strip" id="about">
       <div className="section-kicker">01 / About me</div>
-      <div><h2>Technology is most powerful when it makes everyday work better.</h2><p className="muted">I’m an Information Technology undergraduate at Karatina University, building experience through practical software projects. I’m interested in thoughtful user experiences, dependable web applications and systems that connect people with the tools they need.</p>
+      <div><h2>Technology is most powerful when it makes everyday work better.</h2><p className="muted">I’m an Information Technology undergraduate at Karatina University, building experience through practical software projects. My focus includes backend engineering, web applications, database-driven systems and thoughtful AI integration.</p>
         <div className="about-links">{profile.github_url&&<a href={profile.github_url} target="_blank" rel="noreferrer"><Github size={15}/> GitHub</a>}{profile.linkedin_url&&<a href={profile.linkedin_url} target="_blank" rel="noreferrer"><Linkedin size={15}/> LinkedIn</a>}</div>
       </div>
     </section>
@@ -122,6 +124,6 @@ export default async function HomePage() {
       <p className="muted">For internship opportunities, collaborations, freelance enquiries or a conversation about technology, send me a message.</p>
       <div className="contact-layout"><ContactForm/><aside className="contact-aside">{profile.email&&<a href={"mailto:"+profile.email}><Mail size={16}/> {profile.email}</a>}{profile.phone&&<a href={"tel:"+profile.phone}>{profile.phone}</a>}{profile.github_url&&<a href={profile.github_url} target="_blank" rel="noreferrer"><Github size={16}/> GitHub</a>}{profile.linkedin_url&&<a href={profile.linkedin_url} target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn</a>}</aside></div>
     </section>
-    <footer className="footer"><a className="brand" href="#home">EK<span>.</span></a><span>© {new Date().getFullYear()} {profile.full_name}. Built with curiosity.</span><a href="#home">Back to top ↑</a></footer>
+    <footer className="footer"><Link className="brand nexora-legacy-brand" href="/"><span className="nexora-mark">N</span><span>NEXORA</span><small>by Emanuel Kirui</small></Link><span>© {new Date().getFullYear()} NEXORA by Emanuel Kirui · Technology built with purpose.</span><a href="#home">Back to top ↑</a></footer>
   </div></main>;
 }

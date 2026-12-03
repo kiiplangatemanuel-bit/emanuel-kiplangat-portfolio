@@ -646,3 +646,21 @@ h1 { font-size:clamp(46px,6.4vw,78px); line-height:1.04; letter-spacing:-.075em;
   .cv-footer{color:#45566d!important}
   a{color:#14243a!important;text-decoration:none!important}
 }
+
+
+/* NEXORA Phase 6 — distinct recruiter and client conversion paths */
+.premium-nav-actions{display:flex;align-items:center;gap:16px}
+.premium-nav-cv{color:#c5d1e0;font-size:10px;font-weight:750;white-space:nowrap}
+.premium-nav-cv:hover{color:#c6a66b}
+.premium-hero-copy .premium-actions{flex-wrap:wrap}
+.premium-opportunity-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}
+.premium-opportunity-strip article{padding:24px;border:1px solid var(--p-line);background:linear-gradient(145deg,rgba(17,29,45,.88),rgba(12,20,33,.9));border-radius:5px}
+.premium-opportunity-label{color:#c6a66b;font-size:9px;font-weight:850;letter-spacing:.15em}
+.premium-opportunity-strip h3{margin:15px 0 9px;font-size:17px;letter-spacing:-.035em}
+.premium-opportunity-strip p{max-width:470px;margin:0;color:var(--p-muted);font-size:11px;line-height:1.8}
+.premium-opportunity-strip a{display:inline-flex;align-items:center;gap:7px;margin-top:17px;color:#8bb8ff;font-size:10px;font-weight:800}
+.premium-opportunity-strip a:hover{color:#c6a66b}
+.premium-contact-inner>p{max-width:690px}
+.premium-contact-inner .premium-actions{flex-wrap:wrap}
+@media(max-width:900px){.premium-nav-actions{gap:10px}.premium-nav-cv{display:none}}
+@media(max-width:680px){.premium-opportunity-strip{grid-template-columns:1fr}.premium-opportunity-strip article{padding:21px}.premium-hero-copy .premium-actions .premium-button{flex:1 1 100%;justify-content:center}.premium-contact-inner .premium-actions .premium-button{flex:1 1 100%;justify-content:center}}
