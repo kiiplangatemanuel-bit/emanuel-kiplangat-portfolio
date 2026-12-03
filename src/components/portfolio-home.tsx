@@ -64,9 +64,9 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
               <div className="hero-code-top"><span/><span/><span/><small>developer.profile</small></div>
               <div className="hero-code-body">
                 <div className="code-muted">01 <span>const</span> developer = {"{"}</div>
-                <div className="code-line">02&nbsp;&nbsp; name: <b>"{profile.full_name}"</b>,</div>
-                <div className="code-line">03&nbsp;&nbsp; focus: <b>"Backend + AI"</b>,</div>
-                <div className="code-line">04&nbsp;&nbsp; build: <b>"Useful things"</b>,</div>
+                <div className="code-line">02&nbsp;&nbsp; name: <b>&quot;{profile.full_name}&quot;</b>,</div>
+                <div className="code-line">03&nbsp;&nbsp; focus: <b>&quot;Backend + AI&quot;</b>,</div>
+                <div className="code-line">04&nbsp;&nbsp; build: <b>&quot;Useful things&quot;</b>,</div>
                 <div className="code-muted">05 {"}"};</div>
                 <div className="code-cursor">▍</div>
               </div>
