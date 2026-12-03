@@ -26,8 +26,8 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
     (result[skill.category || "Technology"] ??= []).push(skill);
     return result;
   }, {});
-  const featured = projects.filter(project => project.featured).slice(0, 3);
-  const selectedProjects = featured.length ? featured : projects.slice(0, 3);
+  const featured = projects.filter(project => project.featured);
+  const selectedProjects = [...featured, ...projects.filter(project => !project.featured)].slice(0, 3);
 
   return (
     <main className="premium-home">
