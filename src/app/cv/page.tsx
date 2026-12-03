@@ -93,7 +93,7 @@ export default async function CvPage() {
               <div className="cv-print-evidence-links">
                 {sourceRepository && <span>Source: {sourceRepository}</span>}
                 {liveProjectUrl && <span>Live: {liveProjectUrl}</span>}
-                <span>Case study: {typeof window === "undefined" ? "/projects/" + project.slug : ""}</span>
+                <span>Case study: /projects/{project.slug}</span>
               </div>
             </div>
           </article>;
