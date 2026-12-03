@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDownToLine, ArrowLeft, ArrowUpRight, BookOpen, BriefcaseBusiness, Code2, Github, Linkedin, Mail, ShieldCheck } from "lucide-react";
+import { ArrowDownToLine, ArrowLeft, ArrowUpRight, BookOpen, BriefcaseBusiness, Code2, Github, Linkedin, Mail, Phone, ShieldCheck } from "lucide-react";
 import { fallbackProjects, getPortfolioData } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
 import PrintCvButton from "@/components/print-cv-button";
@@ -15,6 +15,8 @@ export const dynamic = "force-dynamic";
 
 export default async function CvPage() {
   const { profile, education, skills, projects } = await getPortfolioData();
+  const recruiterEmail = "kiiplangatemanuel@gmail.com";
+  const recruiterPhone = "+254795565529";
   let experience: Experience[] = [];
   let certifications: Certification[] = [];
   if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
@@ -44,7 +46,7 @@ export default async function CvPage() {
     <header className="detail-hero cv-profile-hero">
       <div className="section-kicker">NEXORA / PROFESSIONAL PROFILE</div>
       <h1>{profile.full_name}</h1>
-      <p className="detail-lead">{profile.headline} · {profile.location || "Kenya"}</p>
+      <p className="detail-lead">Full-Stack Software Engineer · Graduate &amp; Entry-Level Opportunities · {profile.location || "Kenya"}</p>
       <p className="muted cv-profile-bio">{profile.bio}</p>
       <div className="cv-actions">
         {profile.resume_url && <a className="btn primary" href={profile.resume_url} target="_blank" rel="noreferrer"><ArrowDownToLine size={16}/> Download PDF CV</a>}
@@ -55,7 +57,8 @@ export default async function CvPage() {
     </header>
 
     <section className="cv-profile-links" aria-label="Professional links">
-      {profile.email && <a href={"mailto:" + profile.email}><Mail size={14}/> Email</a>}
+      <a href={"mailto:" + recruiterEmail}><Mail size={14}/> {recruiterEmail}</a>
+      <a href={"tel:" + recruiterPhone}><Phone size={14}/> {recruiterPhone}</a>
       {profile.github_url && <a href={profile.github_url} target="_blank" rel="noreferrer"><Github size={14}/> GitHub</a>}
       {profile.linkedin_url && <a href={profile.linkedin_url} target="_blank" rel="noreferrer"><Linkedin size={14}/> LinkedIn</a>}
       {profile.website_url && <a href={profile.website_url} target="_blank" rel="noreferrer">Website <ArrowUpRight size={13}/></a>}
