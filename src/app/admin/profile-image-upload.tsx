@@ -5,9 +5,9 @@ import { useState, type ChangeEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
-type Props = { currentUrl: string };
+type Props = { currentUrl: string; initials: string };
 
-export default function ProfileImageUpload({ currentUrl }: Props) {
+export default function ProfileImageUpload({ currentUrl, initials }: Props) {
   const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
@@ -66,7 +66,7 @@ export default function ProfileImageUpload({ currentUrl }: Props) {
   return (
     <div className="asset-upload">
       <div className="asset-current">
-        {currentUrl ? <Image src={currentUrl} alt="Current profile image" width={112} height={112} unoptimized/> : <div className="asset-placeholder">EK</div>}
+        {currentUrl ? <Image src={currentUrl} alt="Current profile image" width={112} height={112} unoptimized/> : <div className="asset-placeholder">{initials || "KSS"}</div>}
         <div><strong>Profile photo</strong><p className="muted">{currentUrl ? "This image is shown in the homepage introduction." : "No profile image is set yet."}</p></div>
       </div>
       <label className="field">Upload a new profile photo (JPG, PNG or WebP, maximum 5 MB)
