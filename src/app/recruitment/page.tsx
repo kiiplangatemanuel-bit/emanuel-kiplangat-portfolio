@@ -29,8 +29,11 @@ export default async function RecruitmentProfilePage() {
   const allProjects = [...projects, ...fallbackProjects.filter(item => !projects.some(project => project.slug === item.slug))];
   const selectedProjects = allProjects.filter(project => project.published).sort((a,b) => a.sort_order-b.sort_order);
   const primaryEducation = education[0];
-  const linkedin = profile.linkedin_url || "https://www.linkedin.com/in/emanuel-kirui-77abb8312/";
-  const github = profile.github_url || "https://github.com/kiiplangatemanuel-bit";
+  const linkedin = "https://www.linkedin.com/in/emanuel-kirui-77abb8312/";
+  const github = "https://github.com/kiiplangatemanuel-bit";
+  const recruiterEmail = "kiiplangatemanuel@gmail.com";
+  const curatedLiveUrls: Record<string, string> = { "onecore-digital-hub": "https://onecorebos.vercel.app/", peachcar: "https://peachcar.vercel.app/" };
+  const curatedRepositories: Record<string, string> = { "onecore-digital-hub": "https://github.com/kiiplangatemanuel-bit/onecore-digital-hub", peachcar: "https://github.com/kiiplangatemanuel-bit/peachcar" };
 
   return <main className="nexora-recruitment">
     <nav className="nexora-recruitment-nav">
@@ -58,7 +61,7 @@ export default async function RecruitmentProfilePage() {
       <div className="nexora-recruitment-section-title"><span>01 / PROFESSIONAL SUMMARY</span><i/></div>
       <div className="nexora-recruitment-summary">
         <h2>Full-stack foundations.<br/><em>Evidence-led engineering.</em></h2>
-        <div><p>{profile.bio}</p><p>This profile is intended for graduate and entry-level recruitment. Technical proficiency should be assessed through the linked source repositories, project case studies and practical discussion—not inferred from technology names alone.</p></div>
+        <div><p>I am a fourth-year Bachelor of Science in Information Technology student at Karatina University, expected to graduate in 2027, and an independent software developer. I build practical web applications by connecting frontend experiences, backend services and database-driven workflows. My current full-stack direction includes React, Next.js, TypeScript, Java, Spring Boot, REST APIs and PostgreSQL, with growing interests in AI integration and cloud technologies.</p><p>This profile is intended for graduate and entry-level recruitment. Technical proficiency should be assessed through the linked source repositories, project case studies and practical discussion—not inferred from technology names alone.</p></div>
       </div>
     </section>
 
@@ -79,8 +82,8 @@ export default async function RecruitmentProfilePage() {
           <div className="nexora-recruitment-tags">{project.technologies.slice(0,7).map(tag=><span key={tag}>{tag}</span>)}</div>
           <div className="nexora-recruitment-project-links">
             <Link href={"/projects/"+project.slug}>Case study <ArrowUpRight size={14}/></Link>
-            {project.repo_url && <a href={project.repo_url} target="_blank" rel="noreferrer">Source code <Github size={14}/></a>}
-            {project.live_url && <a href={project.live_url} target="_blank" rel="noreferrer">Live project <ArrowUpRight size={14}/></a>}
+            {(curatedRepositories[project.slug] || project.repo_url) && <a href={curatedRepositories[project.slug] || project.repo_url} target="_blank" rel="noreferrer">Source code <Github size={14}/></a>}
+            {(curatedLiveUrls[project.slug] || project.live_url) && <a href={curatedLiveUrls[project.slug] || project.live_url} target="_blank" rel="noreferrer">Live project <ArrowUpRight size={14}/></a>}
           </div>
         </article>)}
       </div>
@@ -97,7 +100,7 @@ export default async function RecruitmentProfilePage() {
     <section className="nexora-recruitment-contact">
       <div><span className="nexora-recruitment-kicker">05 / RECRUITER CONTACT</span><h2>Let's discuss a graduate opportunity.</h2><p>For interviews, graduate programmes, junior roles or technical discussions, use the professional contact channels below.</p></div>
       <div className="nexora-recruitment-contact-links">
-        {profile.email && <a href={"mailto:"+profile.email}><Mail size={16}/> {profile.email}</a>}
+        <a href={"mailto:"+recruiterEmail}><Mail size={16}/> {recruiterEmail}</a>
         <a href={linkedin} target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn profile</a>
         <a href={github} target="_blank" rel="noreferrer"><Github size={16}/> GitHub profile</a>
         <Link href="/#contact">Portfolio contact form <ArrowUpRight size={15}/></Link>
