@@ -15,8 +15,8 @@ export const dynamic = "force-dynamic";
 
 export default async function CvPage() {
   const { profile, education, skills, projects } = await getPortfolioData();
-  const recruiterEmail = "kiiplangatemanuel@gmail.com";
-  const recruiterPhone = "+254795565529";
+  const recruiterEmail = profile.email || "kiiplangatemanuel@gmail.com";
+  const recruiterPhone = profile.phone || "+254795565529";
   let experience: Experience[] = [];
   let certifications: Certification[] = [];
   if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
@@ -72,6 +72,19 @@ export default async function CvPage() {
         <article><BriefcaseBusiness size={19}/><h3>Independent practice</h3><p>Founder of Kiplangat Software Solutions, developing practical software projects and building experience through hands-on engineering.</p></article>
         <article><BookOpen size={19}/><h3>Continuous learning</h3><p>Current interests include Java and Spring Boot, AI integration, cloud technologies and maintainable software architecture.</p></article>
       </div>
+    </section>
+
+    <section className="section cv-section cv-opportunity-preferences">
+      <div className="section-kicker">02 / OPPORTUNITY PREFERENCES</div>
+      <h2>Graduate &amp; entry-level opportunities</h2>
+      <div className="cv-opportunity-grid">
+        <article><strong>Markets</strong><span>Kenya and international</span></article>
+        <article><strong>Work arrangements</strong><span>Remote, hybrid and on-site</span></article>
+        <article><strong>Relocation</strong><span>Open to relocation for a suitable role</span></article>
+        <article><strong>Target roles</strong><span>Graduate and junior full-stack software engineering</span></article>
+      </div>
+      <p className="muted">Interested in graduate programmes, junior engineering roles, interviews and technical assessment opportunities.</p>
+      <Link className="btn secondary" href="/recruitment">Open recruiter profile <ArrowUpRight size={14}/></Link>
     </section>
 
     <section className="section cv-section" id="selected-work">
