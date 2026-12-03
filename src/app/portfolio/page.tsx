@@ -8,6 +8,7 @@ import ThemeToggle from "@/components/theme-toggle";
 import ProjectBrowser from "@/components/project-browser";
 import GithubShowcase from "@/components/github-showcase";
 import ContactForm from "@/components/contact-form";
+import TrackedAnchor from "@/components/tracked-anchor";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Portfolio & Enquiries", description: "Explore the engineering projects, skills and professional background of Emanuel Kirui. Contact NEXORA for opportunities and project enquiries." };
@@ -122,7 +123,7 @@ export default async function HomePage() {
     <section className="contact-section" id="contact"><div className="contact-glow"/>
       <div className="section-kicker">09 / Contact</div><h2>Have an idea?<br/><span className="gradient-text">Let’s make it useful.</span></h2>
       <p className="muted">For internship opportunities, collaborations, freelance enquiries or a conversation about technology, send me a message.</p>
-      <div className="contact-layout"><ContactForm/><aside className="contact-aside">{profile.email&&<a href={"mailto:"+profile.email}><Mail size={16}/> {profile.email}</a>}{profile.phone&&<a href={"tel:"+profile.phone}>{profile.phone}</a>}{profile.github_url&&<a href={profile.github_url} target="_blank" rel="noreferrer"><Github size={16}/> GitHub</a>}{profile.linkedin_url&&<a href={profile.linkedin_url} target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn</a>}</aside></div>
+      <div className="contact-layout"><ContactForm/><aside className="contact-aside"><Link href="/recruitment">Recruiter profile & graduate opportunities ↗</Link>{profile.email&&<TrackedAnchor href={"mailto:"+profile.email} eventName="Portfolio Email Contact Clicked"><Mail size={16}/> {profile.email}</TrackedAnchor>}{profile.phone&&<a href={"tel:"+profile.phone}>{profile.phone}</a>}{profile.github_url&&<TrackedAnchor href={profile.github_url} target="_blank" rel="noreferrer" eventName="Portfolio GitHub Contact Clicked"><Github size={16}/> GitHub</TrackedAnchor>}{profile.linkedin_url&&<TrackedAnchor href={profile.linkedin_url} target="_blank" rel="noreferrer" eventName="Portfolio LinkedIn Contact Clicked"><Linkedin size={16}/> LinkedIn</TrackedAnchor>}</aside></div>
     </section>
     <footer className="footer"><Link className="brand nexora-legacy-brand" href="/"><span className="nexora-mark">N</span><span>NEXORA</span><small>by Emanuel Kirui</small></Link><span>© {new Date().getFullYear()} NEXORA by Emanuel Kirui · Technology built with purpose.</span><a href="#home">Back to top ↑</a></footer>
   </div></main>;
