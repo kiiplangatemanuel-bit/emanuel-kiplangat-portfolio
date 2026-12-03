@@ -189,7 +189,7 @@ export default function SlidePortfolio({ profile, projects, skills, education }:
                   {profile.linkedin_url && <a className="btn secondary" href={profile.linkedin_url} target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn</a>}
                 </div>
               </div>
-              <footer className="footer"><a className="brand" href="#home" onClick={event => { event.preventDefault(); goTo(0); }}>EK<span>.</span></a><span>© {new Date().getFullYear()} Kiplangat Software Solutions. Founded by {profile.full_name}.</span><button type="button" onClick={() => goTo(0)}>Back to start ↑</button></footer>
+              <footer className="footer"><a className="brand" href="#home" onClick={event => { event.preventDefault(); goTo(0); }}>KSS<span>.</span></a><span>© {new Date().getFullYear()} Kiplangat Software Solutions. Founded by {profile.full_name}.</span><button type="button" onClick={() => goTo(0)}>Back to start ↑</button></footer>
             </section>
           </div>
         </div>
