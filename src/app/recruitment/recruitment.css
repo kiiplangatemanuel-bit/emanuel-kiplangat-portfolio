@@ -23,3 +23,12 @@
 .nexora-recruitment-contact{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;margin:35px 0;padding:27px;border:1px solid var(--nr-line);background:#101a29}.nexora-recruitment-contact h2{margin:10px 0;font-size:25px}.nexora-recruitment-contact p{max-width:500px;color:var(--nr-muted);font-size:11px;line-height:1.8}.nexora-recruitment-contact-links{display:flex;flex-direction:column;gap:12px;justify-content:center}.nexora-recruitment-contact-links a{display:flex;align-items:center;gap:9px;color:#b9c9de;font-size:11px}.nexora-recruitment-footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:24px 0 35px;color:#8291a5;font-size:10px}.nexora-recruitment-footer a{color:#9ec2ff}
 @media(max-width:700px){.nexora-recruitment{width:calc(100% - 34px)}.nexora-recruitment-hero{padding:60px 0 45px}.nexora-recruitment-section{padding:42px 0}.nexora-recruitment-summary,.nexora-recruitment-contact{grid-template-columns:1fr;gap:20px}.nexora-recruitment-skills,.nexora-recruitment-projects{grid-template-columns:1fr}.nexora-recruitment-projects p{min-height:0}.nexora-recruitment-nav{min-height:68px}.nexora-recruitment-nav>a{font-size:10px}}
 @media(max-width:380px){.nexora-recruitment{width:calc(100% - 28px)}.nexora-recruitment-actions a{padding:10px;font-size:10px}.nexora-recruitment-hero h1{font-size:38px}}
+
+
+.nexora-recruitment-preferences{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nexora-recruitment-preferences article{padding:22px;border:1px solid var(--nr-line);background:linear-gradient(145deg,#111d2d,#0c1421)}
+.nexora-recruitment-preferences article>span{display:block;color:#c6a66b;font-size:9px;font-weight:850;letter-spacing:.13em}
+.nexora-recruitment-preferences strong{display:block;margin:11px 0 7px;color:#eaf0f8;font-size:16px;letter-spacing:-.02em}
+.nexora-recruitment-preferences p{margin:0;color:var(--nr-muted);font-size:11px;line-height:1.8}
+.nexora-recruitment-actions a:focus-visible,.nexora-recruitment-contact-links a:focus-visible,.nexora-recruitment-project-links a:focus-visible{outline:2px solid #c6a66b;outline-offset:4px}
+@media(max-width:700px){.nexora-recruitment-preferences{grid-template-columns:1fr}}
