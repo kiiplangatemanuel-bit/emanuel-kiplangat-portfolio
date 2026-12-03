@@ -5,13 +5,13 @@ import PortfolioAnalytics from "@/components/portfolio-analytics";
 const siteUrl = "https://emanuel-kiplangat-portfolio.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Emanuel Kiplangat Kirui | Software Developer", template: "%s | Emanuel Kiplangat Kirui" },
-  description: "Portfolio of Emanuel Kiplangat Kirui — Information Technology undergraduate at Karatina University, building practical software, web applications and integrated business systems.",
-  applicationName: "Emanuel Kiplangat Kirui Portfolio",
-  keywords: ["Emanuel Kiplangat Kirui","Software Developer","Information Technology","Karatina University","OneCore Digital Hub","Web Development","Kenya"],
+  title: { default: "Kiplangat Software Solutions | Independent Software Developer", template: "%s | Kiplangat Software Solutions" },
+  description: "Kiplangat Software Solutions by Emanuel Kiplangat Kirui. Independent software development: professional websites, Java and Spring Boot applications, backend APIs, database systems and AI integrations in Kenya.",
+  applicationName: "Kiplangat Software Solutions",
+  keywords: ["Kiplangat Software Solutions","Emanuel Kiplangat Kirui","Independent Software Developer","Java Developer","Spring Boot","Backend Development","Web Development","AI Integration","Kenya"],
   alternates: { canonical: siteUrl },
-  openGraph: { type:"website", url:siteUrl, siteName:"Emanuel Kiplangat Kirui Portfolio", title:"Emanuel Kiplangat Kirui | Software Developer", description:"Building digital products that solve real problems.", locale:"en_KE" },
-  twitter: { card:"summary_large_image", title:"Emanuel Kiplangat Kirui | Software Developer", description:"Building digital products that solve real problems." },
+  openGraph: { type:"website", url:siteUrl, siteName:"Kiplangat Software Solutions", title:"Kiplangat Software Solutions | Independent Software Developer", description:"Professional websites, backend systems and AI-powered software built to solve real problems.", locale:"en_KE" },
+  twitter: { card:"summary_large_image", title:"Kiplangat Software Solutions | Independent Software Developer", description:"Professional websites, backend systems and AI-powered software built to solve real problems." },
   robots: { index:true, follow:true }
 };
 
