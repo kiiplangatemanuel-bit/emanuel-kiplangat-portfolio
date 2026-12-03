@@ -33,7 +33,7 @@ export default async function AdminOpportunitiesPage() {
     </section>
     <section className="admin-panel">
       <div className="section-kicker">03 / EXISTING CMS CONNECTIONS</div><h2>Keep the portfolio current</h2>
-      <p className="muted">These links reuse the current protected CMS and enquiry records. Persistent job applications and recruiter analytics are not yet connected to a portfolio database; the downloadable tracker remains a local file until the correct database and schema are approved.</p>
+      <p className="muted">These links reuse the current protected CMS and enquiry records. Public portfolio page views and recruiter engagement clicks are measured through the existing Vercel Analytics integration. Application status, interview outcomes and private notes remain in the downloadable local tracker until the portfolio database is connected and a secure schema is approved.</p>
       <div className="nexora-admin-opportunity-actions">
         <Link href="/admin/content"><Layers3 size={17}/> Manage published services and experience <ArrowUpRight size={14}/></Link>
         <Link href="/admin/content"><Inbox size={17}/> Review existing enquiry inbox <ArrowUpRight size={14}/></Link>
