@@ -35,7 +35,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
         <div className="premium-container premium-nav">
           <Link className="premium-brand nexora-brand" href="/" aria-label="NEXORA by Emanuel Kirui home"><span className="nexora-mark" aria-hidden="true">N</span><span className="nexora-word">NEXORA</span><small>by Emanuel Kirui</small></Link>
           <nav className="premium-nav-links" aria-label="Main navigation">
-            <a href="#about">About</a><a href="#work">Projects</a><a href="#expertise">Expertise</a><a href="#education">Education</a>
+            <a href="#about">About</a><a href="#work">Projects</a><a href="#services">Services</a><a href="#expertise">Expertise</a><a href="#education">Education</a>
             <Link href="/blog">Journal</Link><Link href="/cv">CV</Link>
           </nav>
           <a className="premium-nav-cta" href="#contact">Let’s talk <ArrowUpRight size={15}/></a>
@@ -118,6 +118,20 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
         </div>
       </section>
 
+      <section className="premium-section premium-services" id="services">
+        <div className="premium-container">
+          <div className="premium-section-heading"><span className="premium-section-index">03 / SERVICES</span><span className="premium-section-rule"/></div>
+          <div className="premium-work-intro"><h2>Practical skills.<br/><span>Useful outcomes.</span></h2><p>Focused development support for individuals, startups and organisations. Scope, deliverables and timelines are agreed before work begins.</p></div>
+          <div className="premium-services-grid">
+            <article className="premium-service-card"><div className="premium-service-index">01</div><Code2 size={22}/><h3>Websites & web applications</h3><p>Responsive business websites, portfolio sites and application interfaces built around clear user journeys.</p><span>Next.js · React · TypeScript</span></article>
+            <article className="premium-service-card"><div className="premium-service-index">02</div><Braces size={22}/><h3>Backend APIs & business systems</h3><p>Backend services, REST APIs, database-backed workflows and administration tools for practical business needs.</p><span>Java · Spring Boot · PostgreSQL</span></article>
+            <article className="premium-service-card"><div className="premium-service-index">03</div><Database size={22}/><h3>Database & integrations</h3><p>Data modelling, application integration and support connecting the parts of a software workflow.</p><span>PostgreSQL · Supabase · APIs</span></article>
+            <article className="premium-service-card"><div className="premium-service-index">04</div><Cloud size={22}/><h3>Technical collaboration</h3><p>Project-based development support, debugging and implementation collaboration with clear scope and communication.</p><span>Git · Testing · Cloud foundations</span></article>
+          </div>
+          <div className="premium-services-note"><Sparkles size={16}/><p>Have a defined requirement? Share the problem, expected outcome and preferred timeline. I’ll review the scope and confirm whether it’s a good fit.</p><Link href="/portfolio#contact">Discuss a project <ArrowUpRight size={15}/></Link></div>
+        </div>
+      </section>
+
       <section className="premium-section premium-expertise" id="expertise">
         <div className="premium-container">
           <div className="premium-section-heading"><span className="premium-section-index">03 / TOOLKIT</span><span className="premium-section-rule"/></div>
@@ -134,11 +148,11 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
       </section>
 
       <section className="premium-contact" id="contact">
-        <div className="premium-container premium-contact-inner"><div className="premium-section-index">05 / LET’S CONNECT</div><h2>Have a problem worth<br/><span>solving?</span></h2><p>Let’s talk about your idea, your business or the next product you want to bring to life.</p>
+        <div className="premium-container premium-contact-inner"><div className="premium-section-index">06 / LET’S CONNECT</div><h2>Have a problem worth<br/><span>solving?</span></h2><p>Tell me what you’re building, what needs to improve and what a successful outcome looks like. I’ll get back to you about the next step.</p>
           <div className="premium-actions">
             {profile.email && <a className="premium-button premium-button-primary" href={"mailto:" + profile.email}><Mail size={16}/> Send an email <ArrowUpRight size={15}/></a>}
             {profile.phone && <a className="premium-button premium-button-ghost" href={"https://wa.me/" + whatsappNumber(profile.phone) + "?text=" + encodeURIComponent("Hello Emanuel, I found your portfolio and would like to connect.")} target="_blank" rel="noreferrer"><MessageCircle size={16}/> WhatsApp <ArrowUpRight size={15}/></a>}
-            {!profile.email && !profile.phone && <Link className="premium-button premium-button-primary" href="/portfolio#contact">Open contact form <ArrowUpRight size={15}/></Link>}
+            <Link className="premium-button premium-button-ghost" href="/portfolio#contact">Send a project brief <ArrowUpRight size={15}/></Link>
             <Link className="premium-button premium-button-ghost" href="/cv">View my CV <ArrowUpRight size={15}/></Link>
           </div>
         </div>
