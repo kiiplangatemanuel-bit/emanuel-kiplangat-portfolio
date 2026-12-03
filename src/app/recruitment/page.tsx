@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, BookOpen, Code2, Download, Github, Linkedin, Mail, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BookOpen, Code2, Download, Github, Linkedin, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { fallbackProjects, getPortfolioData } from "@/lib/data";
 import "./recruitment.css";
 import TrackedAnchor from "@/components/tracked-anchor";
@@ -112,7 +112,7 @@ export default async function RecruitmentProfilePage() {
       <div><span className="nexora-recruitment-kicker">06 / RECRUITER CONTACT</span><h2>Let&apos;s discuss a graduate opportunity.</h2><p>For interviews, graduate programmes, junior roles or technical discussions, use the professional contact channels below.</p></div>
       <div className="nexora-recruitment-contact-links">
         <TrackedAnchor href={"mailto:"+recruiterEmail} eventName="Recruiter Email Clicked"><Mail size={16}/> {recruiterEmail}</TrackedAnchor>
-        {recruiterPhone && <TrackedAnchor href={"tel:"+recruiterPhone} eventName="Recruiter Phone Clicked"><MapPin size={16}/> {recruiterPhone}</TrackedAnchor>}
+        {recruiterPhone && <TrackedAnchor href={"tel:"+recruiterPhone} eventName="Recruiter Phone Clicked"><Phone size={16}/> {recruiterPhone}</TrackedAnchor>}
         <TrackedAnchor href={linkedin} target="_blank" rel="noreferrer" eventName="Recruiter LinkedIn Clicked"><Linkedin size={16}/> LinkedIn profile</TrackedAnchor>
         <TrackedAnchor href={github} target="_blank" rel="noreferrer" eventName="Recruiter GitHub Clicked"><Github size={16}/> GitHub profile</TrackedAnchor>
         <TrackedAnchor href="/#contact" eventName="Recruiter Contact Form Opened">Portfolio contact form <ArrowUpRight size={15}/></TrackedAnchor>
