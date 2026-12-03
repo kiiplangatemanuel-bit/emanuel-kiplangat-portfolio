@@ -12,7 +12,11 @@ type TrackedAnchorProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" |
 
 export default function TrackedAnchor({ href, eventName, eventProperties, children, ...props }: TrackedAnchorProps) {
   function handleClick(_event: MouseEvent<HTMLAnchorElement>) {
-    track(eventName, eventProperties);
+    try {
+      track(eventName, eventProperties);
+    } catch {
+      // Analytics must never interrupt navigation or the requested contact action.
+    }
   }
 
   return <a href={href} onClick={handleClick} {...props}>{children}</a>;
