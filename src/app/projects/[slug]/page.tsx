@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowUpRight, Github, ExternalLink, Layers3, ShieldCheck, Ta
 import { createClient } from "@/lib/supabase/server";
 import { getPortfolioData } from "@/lib/data";
 import type { Project } from "@/lib/types";
+import { fallbackProjects } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
@@ -19,7 +20,7 @@ async function getProject(slug: string): Promise<Project | null> {
     } catch { /* Preserve the existing local fallback when Supabase is unavailable. */ }
   }
   const { projects } = await getPortfolioData();
-  return projects.find(project => project.slug === slug && project.published) ?? null;
+  return projects.find(project => project.slug === slug && project.published) ?? fallbackProjects.find(project => project.slug === slug && project.published) ?? null;
 }
 
 function projectStatus(slug: string) {
