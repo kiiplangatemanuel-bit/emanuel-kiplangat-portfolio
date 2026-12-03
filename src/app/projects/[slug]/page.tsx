@@ -81,6 +81,15 @@ export default async function ProjectCaseStudy({ params }: Props) {
         <div><h2>Context &<br/><span>purpose.</span></h2><p>{project.description || project.summary}</p></div>
       </section>
 
+      <section className="nexora-case-evidence" aria-label="Project evidence and links">
+        <div className="nexora-case-section-label">ENGINEERING EVIDENCE <i/></div>
+        <div className="nexora-evidence-grid">
+          <article><span className="nexora-evidence-icon"><Github size={17}/></span><div><strong>Source repository</strong><p>{project.repo_url ? "A public source-code destination is available for review." : "A public source-code link has not been configured for this project."}</p>{project.repo_url && <a href={project.repo_url} target="_blank" rel="noreferrer">Inspect repository <ArrowUpRight size={14}/></a>}</div></article>
+          <article><span className="nexora-evidence-icon"><ExternalLink size={17}/></span><div><strong>Live experience</strong><p>{project.live_url ? "A deployed project link is available. Its current functionality and content should be assessed at the destination." : "No public live deployment is linked for this project."}</p>{project.live_url && <a href={project.live_url} target="_blank" rel="noreferrer">Open live project <ArrowUpRight size={14}/></a>}</div></article>
+          <article><span className="nexora-evidence-icon"><Layers3 size={17}/></span><div><strong>Visual evidence</strong><p>{hasScreenshots ? "Screenshots are supplied through the portfolio content system." : "Screenshots have not yet been added. This page does not substitute illustrative mockups for product evidence."}</p></div></article>
+        </div>
+      </section>
+
       <section className="nexora-case-story" aria-label="Project details">
         {storySections.map(section => {
           const value = project[section.key];
