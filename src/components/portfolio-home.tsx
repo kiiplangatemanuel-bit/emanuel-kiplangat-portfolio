@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Cloud, Code2, Database, Github, Linkedin, Mail, MapPin, MessageCircle, Sparkles } from "lucide-react";
 import type { Education, Profile, Project, Skill } from "@/lib/types";
 import GithubShowcase from "@/components/github-showcase";
+import TrackedAnchor from "@/components/tracked-anchor";
 import { fallbackProjects } from "@/lib/data";
 
 type Props = { profile: Profile; projects: Project[]; skills: Skill[]; education: Education[] };
@@ -24,7 +25,7 @@ const focusAreas = [
 
 export default function PortfolioHome({ profile, projects, skills, education }: Props) {
   const initials = profile.full_name.split(" ").map(part => part[0]).slice(0, 2).join("");
-  const publicEmail = "kiiplangatemanuel@gmail.com";
+  const publicEmail = profile.email || "kiiplangatemanuel@gmail.com";
   const groups = skills.reduce<Record<string, Skill[]>>((result, skill) => {
     (result[skill.category || "Technology"] ??= []).push(skill);
     return result;
@@ -55,7 +56,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
             <div className="premium-actions">
               <a className="premium-button premium-button-primary" href="#work">Explore selected work <ArrowUpRight size={17}/></a>
               <a className="premium-button premium-button-ghost" href="#contact">Discuss a project <ArrowRight size={16}/></a>
-              <Link className="premium-button premium-button-ghost" href="/recruitment">Graduate recruiters · View profile <ArrowUpRight size={16}/></Link>
+              <TrackedAnchor className="premium-button premium-button-ghost" href="/recruitment" eventName="Homepage Recruiter Profile Opened">Graduate recruiters · View profile <ArrowUpRight size={16}/></TrackedAnchor>
             </div>
             <div className="premium-hero-meta">
               <span><MapPin size={14}/>{profile.location || "Kenya"}</span>
@@ -94,9 +95,9 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
             <h2>Engineering with curiosity.<br/><span>Building with intention.</span></h2>
             <div className="premium-about-copy"><p>I’m <strong>{profile.full_name}</strong>, the developer behind NEXORA. I enjoy turning practical challenges into clear, dependable digital experiences.</p><p>My work and learning focus on backend engineering, full-stack applications, data systems and thoughtful AI integration. I value clean architecture, useful outcomes and continuous improvement.</p>
               <div className="premium-socials">
-                {profile.github_url && <a href={profile.github_url} target="_blank" rel="noreferrer"><Github size={16}/> GitHub <ArrowUpRight size={13}/></a>}
-                {profile.linkedin_url && <a href={profile.linkedin_url} target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn <ArrowUpRight size={13}/></a>}
-                {publicEmail && <a href={"mailto:" + publicEmail}><Mail size={16}/> Email <ArrowUpRight size={13}/></a>}
+                {profile.github_url && <TrackedAnchor href={profile.github_url} target="_blank" rel="noreferrer" eventName="Homepage GitHub Profile Clicked"><Github size={16}/> GitHub <ArrowUpRight size={13}/></TrackedAnchor>}
+                {profile.linkedin_url && <TrackedAnchor href={profile.linkedin_url} target="_blank" rel="noreferrer" eventName="Homepage LinkedIn Profile Clicked"><Linkedin size={16}/> LinkedIn <ArrowUpRight size={13}/></TrackedAnchor>}
+                {publicEmail && <TrackedAnchor href={"mailto:" + publicEmail} eventName="Homepage Email Contact Clicked"><Mail size={16}/> Email <ArrowUpRight size={13}/></TrackedAnchor>}
               </div>
             </div>
           </div>
@@ -116,7 +117,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
                 {project.image_url ? <Image src={project.image_url} alt={project.title + " project screenshot"} fill sizes="(max-width: 760px) 100vw, 50vw" unoptimized className="premium-project-image"/> : <div className="project-placeholder-ui"><div className="placeholder-ui-top"><i/><i/><i/><span>{project.slug}</span></div><div className="placeholder-ui-content"><div className="placeholder-ui-sidebar"/><div className="placeholder-ui-main"><b>{project.title}</b><span/><span/><div className="placeholder-ui-blocks"><i/><i/><i/></div></div></div></div>}
                 <span className="premium-project-number">0{index + 1}</span>
               </div>
-              <div className="premium-project-info"><div className="premium-project-kicker">{project.slug === "civictrack-kenya" ? "ACADEMIC PROJECT · PROPOSAL" : project.slug === "onecore-digital-hub" ? "PRODUCT · IN DEVELOPMENT" : project.slug === "peachcar" ? "LIVE PROJECT · INVENTORY PENDING" : project.featured ? "FEATURED PROJECT" : "SELECTED PROJECT"}</div><h3>{project.title}</h3><p>{project.summary}</p><div className="premium-tags">{project.technologies?.slice(0, 5).map(tag => <span key={tag}>{tag}</span>)}</div><div className="premium-project-links"><Link href={"/projects/" + project.slug}>Read case study <ArrowUpRight size={15}/></Link>{project.live_url && <a href={project.live_url} target="_blank" rel="noreferrer">Live project <ArrowUpRight size={15}/></a>}</div></div>
+              <div className="premium-project-info"><div className="premium-project-kicker">{project.slug === "civictrack-kenya" ? "ACADEMIC PROJECT · PROPOSAL" : project.slug === "onecore-digital-hub" ? "PRODUCT · IN DEVELOPMENT" : project.slug === "peachcar" ? "LIVE PROJECT · INVENTORY PENDING" : project.featured ? "FEATURED PROJECT" : "SELECTED PROJECT"}</div><h3>{project.title}</h3><p>{project.summary}</p><div className="premium-tags">{project.technologies?.slice(0, 5).map(tag => <span key={tag}>{tag}</span>)}</div><div className="premium-project-links"><TrackedAnchor href={"/projects/" + project.slug} eventName="Homepage Project Case Study Opened" eventProperties={{project:project.slug}}>Read case study <ArrowUpRight size={15}/></TrackedAnchor>{project.live_url && <TrackedAnchor href={project.live_url} target="_blank" rel="noreferrer" eventName="Homepage Live Project Opened" eventProperties={{project:project.slug}}>Live project <ArrowUpRight size={15}/></TrackedAnchor>}</div></div>
             </article>)}
             {selectedProjects.length === 0 && <div className="premium-empty-work"><h3>Project stories are taking shape.</h3><p>New work will appear here as it is documented and published.</p></div>}
           </div>
@@ -161,7 +162,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
       <section className="premium-contact" id="contact">
         <div className="premium-container premium-contact-inner"><div className="premium-section-index">06 / LET’S CONNECT</div><h2>Let’s find the<br/><span>right next step.</span></h2><p>For internship and employment opportunities, freelance projects or technical collaboration, choose the route that best describes your enquiry. Messages are handled through the existing portfolio contact system.</p>
           <div className="premium-actions">
-            {publicEmail && <a className="premium-button premium-button-primary" href={"mailto:" + publicEmail}><Mail size={16}/> Send an email <ArrowUpRight size={15}/></a>}
+            {publicEmail && <TrackedAnchor className="premium-button premium-button-primary" href={"mailto:" + publicEmail} eventName="Homepage Email Contact Clicked"><Mail size={16}/> Send an email <ArrowUpRight size={15}/></TrackedAnchor>}
             {profile.phone && <a className="premium-button premium-button-ghost" href={"https://wa.me/" + whatsappNumber(profile.phone) + "?text=" + encodeURIComponent("Hello Emanuel, I found your portfolio and would like to connect.")} target="_blank" rel="noreferrer"><MessageCircle size={16}/> WhatsApp <ArrowUpRight size={15}/></a>}
             <Link className="premium-button premium-button-ghost" href="/portfolio#contact">Send a project enquiry <ArrowUpRight size={15}/></Link>
             <Link className="premium-button premium-button-ghost" href="/portfolio#contact">Internship / employment enquiry <ArrowUpRight size={15}/></Link>
