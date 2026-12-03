@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDownToLine, ArrowLeft, ArrowUpRight, BriefcaseBusiness, Building2, FileText, MessageSquareText, Target, UserRoundSearch } from "lucide-react";
 import "./opportunities.css";
+import TrackedAnchor from "@/components/tracked-anchor";
 
 export const metadata: Metadata = {
   title: "Opportunity Kits",
@@ -28,7 +29,7 @@ function ResourceList({ items }: { items: typeof recruitment }) {
   return <div className="nexora-kit-resources">{items.map(item => <article className="nexora-kit-resource" key={item.href}>
     <div className="nexora-kit-file-icon"><FileText size={17}/></div>
     <div className="nexora-kit-resource-copy"><h3>{item.title}</h3><p>{item.detail}</p><small>{item.format}</small></div>
-    <a href={item.href} download aria-label={`Download ${item.title}`}><ArrowDownToLine size={16}/><span>Download</span></a>
+    <TrackedAnchor href={item.href} download aria-label={`Download ${item.title}`} eventName="Opportunity Resource Downloaded" eventProperties={{resource:item.title}}><ArrowDownToLine size={16}/><span>Download</span></TrackedAnchor>
   </article>)}</div>;
 }
 
