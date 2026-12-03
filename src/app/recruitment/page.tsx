@@ -53,7 +53,6 @@ export default async function RecruitmentProfilePage() {
         <Link className="nexora-recruitment-primary" href="/cv"><Download size={16}/> View / print CV</Link>
         <a href={github} target="_blank" rel="noreferrer"><Github size={16}/> GitHub</a>
         <a href={linkedin} target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn</a>
-        {profile.email && <a href={"mailto:"+profile.email}><Mail size={16}/> Email</a>}
       </div>
     </header>
 
