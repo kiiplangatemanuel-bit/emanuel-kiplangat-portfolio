@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Cloud, Code2, Database, Github, Linkedin, Mail, MapPin, MessageCircle, Sparkles } from "lucide-react";
 import type { Education, Profile, Project, Skill } from "@/lib/types";
+import GithubShowcase from "@/components/github-showcase";
+import { fallbackProjects } from "@/lib/data";
 
 type Props = { profile: Profile; projects: Project[]; skills: Skill[]; education: Education[] };
 
@@ -26,8 +28,9 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
     (result[skill.category || "Technology"] ??= []).push(skill);
     return result;
   }, {});
-  const featured = projects.filter(project => project.featured);
-  const selectedProjects = [...featured, ...projects.filter(project => !project.featured)].slice(0, 3);
+  const catalogProjects = [...projects, ...fallbackProjects.filter(defaultProject => !projects.some(project => project.slug === defaultProject.slug))];
+  const featured = catalogProjects.filter(project => project.featured);
+  const selectedProjects = [...featured, ...catalogProjects.filter(project => !project.featured)].slice(0, 3);
 
   return (
     <main className="premium-home">
@@ -118,6 +121,8 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
           </div>
         </div>
       </section>
+
+      <div className="premium-github-wrap"><GithubShowcase/></div>
 
       <section className="premium-section premium-services" id="services">
         <div className="premium-container">

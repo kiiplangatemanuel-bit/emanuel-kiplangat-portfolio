@@ -664,3 +664,23 @@ h1 { font-size:clamp(46px,6.4vw,78px); line-height:1.04; letter-spacing:-.075em;
 .premium-contact-inner .premium-actions{flex-wrap:wrap}
 @media(max-width:900px){.premium-nav-actions{gap:10px}.premium-nav-cv{display:none}}
 @media(max-width:680px){.premium-opportunity-strip{grid-template-columns:1fr}.premium-opportunity-strip article{padding:21px}.premium-hero-copy .premium-actions .premium-button{flex:1 1 100%;justify-content:center}.premium-contact-inner .premium-actions .premium-button{flex:1 1 100%;justify-content:center}}
+
+
+/* NEXORA Phase 7 — repository evidence and case-study proof */
+.premium-github-wrap{border-top:1px solid var(--p-line);border-bottom:1px solid var(--p-line);background:rgba(8,15,25,.42)}
+.premium-github-wrap .github-section{max-width:1240px;margin:0 auto;padding:76px 28px}
+.github-featured-heading{margin:25px 0 12px;color:#c6a66b;font-size:9px;font-weight:850;letter-spacing:.16em}
+.github-recent-heading{margin-top:34px}
+.github-featured-card{min-height:190px}
+.github-repo-focus{display:block;margin-top:13px;color:#c6a66b;font-size:9px;line-height:1.5}
+.github-pushed{display:flex;align-items:center;gap:5px;margin-top:9px;color:#8494a9;font-size:9px}
+.github-note{max-width:900px}
+.nexora-case-evidence{padding:38px 0;border-top:1px solid var(--p-line);border-bottom:1px solid var(--p-line)}
+.nexora-evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.nexora-evidence-grid article{display:flex;gap:13px;padding:20px;border:1px solid var(--p-line);border-radius:5px;background:rgba(14,24,39,.55)}
+.nexora-evidence-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid var(--p-line);border-radius:4px;color:var(--p-accent)}
+.nexora-evidence-grid strong{font-size:12px}
+.nexora-evidence-grid p{margin:8px 0;color:var(--p-muted);font-size:10px;line-height:1.75}
+.nexora-evidence-grid a{display:inline-flex;align-items:center;gap:5px;color:#8bb8ff;font-size:10px;font-weight:750}
+.nexora-evidence-grid a:hover{color:#c6a66b}
+@media(max-width:760px){.premium-github-wrap .github-section{padding:55px 20px}.nexora-evidence-grid{grid-template-columns:1fr}.nexora-evidence-grid article{padding:17px}}
