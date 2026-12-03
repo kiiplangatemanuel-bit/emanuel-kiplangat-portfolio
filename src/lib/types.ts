@@ -11,7 +11,7 @@ export type Project = {
   technologies: string[]; live_url: string; repo_url: string; image_url: string;
   featured: boolean; published: boolean; sort_order: number;
   problem?: string; role_and_contributions?: string; challenges_and_solutions?: string;
-  outcomes?: string; gallery_urls?: string[];
+  outcomes?: string; architecture_summary?: string; evidence_notes?: string[]; gallery_urls?: string[];
 };
 
 export type Skill = { id: string; name: string; category: string; sort_order: number; proficiency?: string };
