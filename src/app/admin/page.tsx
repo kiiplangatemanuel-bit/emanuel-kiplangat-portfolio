@@ -39,7 +39,7 @@ export default async function AdminDashboard({searchParams}:{searchParams:Promis
         <aside className="profile-preview-panel">
           <div className="profile-preview-top"><span className="profile-preview-label">PUBLIC PROFILE PREVIEW</span><span className="profile-preview-status"><i/> {p.availability_status || "Availability not set"}</span></div>
           <div className="profile-preview-identity">
-            <div className="profile-preview-avatar">{p.avatar_url ? <Image src={p.avatar_url} alt="" width={132} height={132} unoptimized/> : <span>{p.full_name.split(" ").map(part=>part[0]).slice(0,2).join("")}</span>}</div>
+            <div className="profile-preview-avatar">{p.avatar_url ? <Image src={p.avatar_url} alt="" width={132} height={132} unoptimized/> : <span>{p.full_name.split(" ").map((part: string)=>part[0]).slice(0,2).join("")}</span>}</div>
             <div><h3>{p.full_name}</h3><p>{p.headline || "Add a professional headline"}</p><small>{p.location || "Add your location"}</small></div>
           </div>
           <p className="profile-preview-bio">{p.bio || "Your biography will appear here once you add it."}</p>
@@ -64,7 +64,7 @@ export default async function AdminDashboard({searchParams}:{searchParams:Promis
             <label className="field">Professional biography<textarea name="bio" rows={6} maxLength={900} defaultValue={p.bio} placeholder="Describe the work you do, the problems you solve and the technologies you use."/><small>Aim for 80–140 words. Be specific and use first person.</small></label>
             <div className="profile-editor-actions"><button className="btn primary">Save profile</button><span>Changes are saved to your existing Supabase profile record.</span></div>
           </form>
-          <ProfileImageUpload currentUrl={p.avatar_url ?? ""} initials={p.full_name.split(" ").map(part=>part[0]).slice(0,2).join("")}/>
+          <ProfileImageUpload currentUrl={p.avatar_url ?? ""} initials={p.full_name.split(" ").map((part: string)=>part[0]).slice(0,2).join("")}/>
         </div>
       </div>
     </section>
