@@ -24,6 +24,8 @@ export async function saveProfile(formData: FormData) {
   const { error } = await supabase.from("portfolio_profile").update(payload).eq("id", 1);
   if (error) throw new Error(error.message);
   revalidatePath("/");
+  revalidatePath("/cv");
+  revalidatePath("/recruitment");
   revalidatePath("/admin");
   redirect("/admin?updated=profile");
 }
