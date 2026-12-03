@@ -87,7 +87,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
           <div className="premium-section-heading"><span className="premium-section-index">01 / ABOUT</span><span className="premium-section-rule"/></div>
           <div className="premium-about-grid">
             <h2>Engineering with curiosity.<br/><span>Building with intention.</span></h2>
-            <div className="premium-about-copy"><p>I’m <strong>{profile.full_name}</strong>, founder of Kiplangat Software Solutions. I enjoy turning practical challenges into clear, dependable digital experiences.</p><p>My work and learning focus on backend engineering, full-stack applications, data systems and thoughtful AI integration. I value clean architecture, useful outcomes and continuous improvement.</p>
+            <div className="premium-about-copy"><p>I’m <strong>{profile.full_name}</strong>, the developer behind NEXORA. I enjoy turning practical challenges into clear, dependable digital experiences.</p><p>My work and learning focus on backend engineering, full-stack applications, data systems and thoughtful AI integration. I value clean architecture, useful outcomes and continuous improvement.</p>
               <div className="premium-socials">
                 {profile.github_url && <a href={profile.github_url} target="_blank" rel="noreferrer"><Github size={16}/> GitHub <ArrowUpRight size={13}/></a>}
                 {profile.linkedin_url && <a href={profile.linkedin_url} target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn <ArrowUpRight size={13}/></a>}
@@ -144,7 +144,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
         </div>
       </section>
 
-      <footer className="premium-footer"><div className="premium-container premium-footer-inner"><Link className="premium-brand" href="/">K<span>.</span>S<span className="brand-word">S</span></Link><span>© {new Date().getFullYear()} NEXORA by Emanuel Kirui · Technology built with purpose.</span><a href="#home">Back to top ↑</a></div></footer>
+      <footer className="premium-footer"><div className="premium-container premium-footer-inner"><Link className="premium-brand nexora-brand" href="/" aria-label="NEXORA by Emanuel Kirui home"><span className="nexora-mark" aria-hidden="true">N</span><span className="nexora-word">NEXORA</span><small>by Emanuel Kirui</small></Link><span>© {new Date().getFullYear()} NEXORA by Emanuel Kirui · Technology built with purpose.</span><a href="#home">Back to top ↑</a></div></footer>
     </main>
   );
 }
