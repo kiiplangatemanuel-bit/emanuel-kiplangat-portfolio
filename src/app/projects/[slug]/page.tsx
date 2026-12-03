@@ -84,6 +84,11 @@ export default async function ProjectCaseStudy({ params }: Props) {
         <div><h2>Context &<br/><span>purpose.</span></h2><p>{project.description || project.summary}</p></div>
       </section>
 
+      {project.architecture_summary && <section className="nexora-case-overview nexora-case-architecture" aria-label="Architecture and implementation approach">
+        <div className="nexora-case-section-label">ARCHITECTURE & IMPLEMENTATION <i/></div>
+        <div><h2>How it is<br/><span>put together.</span></h2><p>{project.architecture_summary}</p></div>
+      </section>}
+
       <section className="nexora-case-evidence" aria-label="Project evidence and links">
         <div className="nexora-case-section-label">ENGINEERING EVIDENCE <i/></div>
         <div className="nexora-evidence-grid">
@@ -92,6 +97,11 @@ export default async function ProjectCaseStudy({ params }: Props) {
           <article><span className="nexora-evidence-icon"><Layers3 size={17}/></span><div><strong>Visual evidence</strong><p>{hasScreenshots ? "Screenshots are supplied through the portfolio content system." : "Screenshots have not yet been added. This page does not substitute illustrative mockups for product evidence."}</p></div></article>
         </div>
       </section>
+
+      {project.evidence_notes?.length ? <section className="nexora-case-evidence-notes" aria-label="Evidence notes">
+        <div className="nexora-case-section-label">VERIFICATION NOTES <i/></div>
+        <ul>{project.evidence_notes.map(note => <li key={note}>{note}</li>)}</ul>
+      </section> : null}
 
       <section className="nexora-case-story" aria-label="Project details">
         {storySections.map(section => {
