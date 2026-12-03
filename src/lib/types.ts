@@ -22,10 +22,10 @@ export type BlogPost = { id:string; title:string; slug:string; excerpt:string; c
 
 export const defaultProfile: Profile = {
   full_name: "Emanuel Kiplangat Kirui",
-  headline: "Software Developer · Full-Stack Development",
-  bio: "I build practical software solutions, web applications and integrated business systems. I am an Information Technology undergraduate at Karatina University, interested in software engineering, enterprise systems and modern web technologies.",
+  headline: "Independent Software Developer · Java · AI · Cloud",
+  bio: "I’m the founder of Kiplangat Software Solutions. I design and build practical websites, Java and Spring Boot applications, backend APIs, database-driven systems and AI-powered software. I’m focused on solving real business problems with reliable, maintainable technology.",
   location: "Kenya", email: "", phone: "",
   github_url: "https://github.com/kiiplangatemanuel-bit",
   linkedin_url: "", avatar_url: "", resume_url: "",
-  availability_status: "Open to internships and collaboration"
+  availability_status: "Available for freelance projects and collaborations"
 };
