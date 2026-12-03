@@ -2,9 +2,9 @@ name: Portfolio CI
 
 on:
   push:
-    branches: [main, "feature/portfolio-2-0"]
+    branches: [main, "feature/portfolio-2-0", "feature/nexora-wp1-wp2-employer-confidence", "feature/nexora-opportunity-kits", "integration/nexora-phase-9-reconciliation"]
   pull_request:
-    branches: [main]
+    branches: [main, "feature/nexora-opportunity-kits", "integration/nexora-phase-9-reconciliation"]
 
 permissions:
   contents: read

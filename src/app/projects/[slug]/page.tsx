@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowUpRight, Github, ExternalLink, Layers3, ShieldCheck, Ta
 import { createClient } from "@/lib/supabase/server";
 import { getPortfolioData } from "@/lib/data";
 import type { Project } from "@/lib/types";
+import { fallbackProjects } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
@@ -19,7 +20,7 @@ async function getProject(slug: string): Promise<Project | null> {
     } catch { /* Preserve the existing local fallback when Supabase is unavailable. */ }
   }
   const { projects } = await getPortfolioData();
-  return projects.find(project => project.slug === slug && project.published) ?? null;
+  return projects.find(project => project.slug === slug && project.published) ?? fallbackProjects.find(project => project.slug === slug && project.published) ?? null;
 }
 
 function projectStatus(slug: string) {
@@ -53,6 +54,8 @@ export default async function ProjectCaseStudy({ params }: Props) {
   if (!project) notFound();
   const status = projectStatus(project.slug);
   const hasScreenshots = Boolean(project.image_url || project.gallery_urls?.length);
+  const sourceRepository = project.repo_url || (project.slug === "onecore-digital-hub" ? "https://github.com/kiiplangatemanuel-bit/onecore-digital-hub" : project.slug === "peachcar" ? "https://github.com/kiiplangatemanuel-bit/peachcar" : "");
+  const liveProjectUrl = project.live_url || (project.slug === "onecore-digital-hub" ? "https://onecorebos.vercel.app/" : project.slug === "peachcar" ? "https://peachcar.vercel.app/" : "");
 
   return <main className="nexora-case-page">
     <div className="nexora-case-shell">
@@ -67,8 +70,8 @@ export default async function ProjectCaseStudy({ params }: Props) {
         <p className="nexora-case-summary">{project.summary}</p>
         <div className="nexora-status-row"><span className="nexora-status-dot"/><strong>{status.label}</strong><span>{status.note}</span></div>
         <div className="nexora-case-actions">
-          {project.live_url && <a className="nexora-case-button primary" href={project.live_url} target="_blank" rel="noreferrer">Visit live project <ExternalLink size={15}/></a>}
-          {project.repo_url && <a className="nexora-case-button" href={project.repo_url} target="_blank" rel="noreferrer"><Github size={16}/> View source code <ArrowUpRight size={14}/></a>}
+          {liveProjectUrl && <a className="nexora-case-button primary" href={liveProjectUrl} target="_blank" rel="noreferrer">Visit live project <ExternalLink size={15}/></a>}
+          {sourceRepository && <a className="nexora-case-button" href={sourceRepository} target="_blank" rel="noreferrer"><Github size={16}/> View source code <ArrowUpRight size={14}/></a>}
         </div>
         <div className="nexora-case-tech"><div className="nexora-case-label"><Layers3 size={14}/> TECHNOLOGY STACK</div><div className="nexora-case-tags">{project.technologies?.map(tag => <span key={tag}>{tag}</span>)}</div></div>
       </header>
@@ -79,6 +82,15 @@ export default async function ProjectCaseStudy({ params }: Props) {
       <section className="nexora-case-overview">
         <div className="nexora-case-section-label">PROJECT OVERVIEW <i/></div>
         <div><h2>Context &<br/><span>purpose.</span></h2><p>{project.description || project.summary}</p></div>
+      </section>
+
+      <section className="nexora-case-evidence" aria-label="Project evidence and links">
+        <div className="nexora-case-section-label">ENGINEERING EVIDENCE <i/></div>
+        <div className="nexora-evidence-grid">
+          <article><span className="nexora-evidence-icon"><Github size={17}/></span><div><strong>Source repository</strong><p>{sourceRepository ? "A public source-code destination is available for review." : "A public source-code link has not been configured for this project."}</p>{sourceRepository && <a href={sourceRepository} target="_blank" rel="noreferrer">Inspect repository <ArrowUpRight size={14}/></a>}</div></article>
+          <article><span className="nexora-evidence-icon"><ExternalLink size={17}/></span><div><strong>Live experience</strong><p>{liveProjectUrl ? "A deployed project link is available. Its current functionality and content should be assessed at the destination." : "No public live deployment is linked for this project."}</p>{liveProjectUrl && <a href={liveProjectUrl} target="_blank" rel="noreferrer">Open live project <ArrowUpRight size={14}/></a>}</div></article>
+          <article><span className="nexora-evidence-icon"><Layers3 size={17}/></span><div><strong>Visual evidence</strong><p>{hasScreenshots ? "Screenshots are supplied through the portfolio content system." : "Screenshots have not yet been added. This page does not substitute illustrative mockups for product evidence."}</p></div></article>
+        </div>
       </section>
 
       <section className="nexora-case-story" aria-label="Project details">

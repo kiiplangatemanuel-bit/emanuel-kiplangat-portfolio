@@ -12,7 +12,7 @@ export default function ContactForm() {
       <label className="field">Email address<input name="email" type="email" autoComplete="email" required maxLength={254}/></label>
     </div>
     <label className="field">What would you like to discuss?
-      <select name="enquiry_type" defaultValue="General"><option>General</option><option>Internship / employment</option><option>Project collaboration</option><option>Freelance enquiry</option></select>
+      <select name="enquiry_type" defaultValue="General"><option>General</option><option>Graduate employment</option><option>Full-time employment</option><option>Internship</option><option>Interview invitation</option><option>Recruitment enquiry</option><option>Technical collaboration</option><option>Project collaboration</option><option>Freelance enquiry</option></select>
     </label>
     <label className="field">Subject<input name="subject" required minLength={2} maxLength={160}/></label>
     <label className="field">Message<textarea name="message" required minLength={10} maxLength={5000} rows={5}/></label>

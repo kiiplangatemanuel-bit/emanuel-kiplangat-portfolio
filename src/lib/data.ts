@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { defaultProfile, type Education, type Profile, type Project, type Skill } from "@/lib/types";
 
-const fallbackProjects: Project[] = [
+export const fallbackProjects: Project[] = [
   {
     id: "onecore-digital-hub",
     title: "OneCore Digital Hub",
@@ -9,8 +9,8 @@ const fallbackProjects: Project[] = [
     summary: "An enterprise-oriented, multi-tenant business platform bringing organisation-aware operations into one connected workspace.",
     description: "An ongoing enterprise software product with a shared frontend, API and PostgreSQL foundation. The repository documents implemented foundations and workflows alongside domains that still require completion and acceptance testing.",
     technologies: ["TypeScript", "React", "TanStack Start", "Vite", "Python", "FastAPI", "PostgreSQL"],
-    live_url: "",
-    repo_url: "",
+    live_url: "https://onecorebos.vercel.app/",
+    repo_url: "https://github.com/kiiplangatemanuel-bit/onecore-digital-hub",
     image_url: "",
     featured: true,
     published: true,

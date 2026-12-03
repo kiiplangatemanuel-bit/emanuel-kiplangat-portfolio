@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Cloud, Code2, Database, Github, Linkedin, Mail, MapPin, MessageCircle, Sparkles } from "lucide-react";
 import type { Education, Profile, Project, Skill } from "@/lib/types";
+import GithubShowcase from "@/components/github-showcase";
+import { fallbackProjects } from "@/lib/data";
 
 type Props = { profile: Profile; projects: Project[]; skills: Skill[]; education: Education[] };
 
@@ -22,12 +24,14 @@ const focusAreas = [
 
 export default function PortfolioHome({ profile, projects, skills, education }: Props) {
   const initials = profile.full_name.split(" ").map(part => part[0]).slice(0, 2).join("");
+  const publicEmail = "kiiplangatemanuel@gmail.com";
   const groups = skills.reduce<Record<string, Skill[]>>((result, skill) => {
     (result[skill.category || "Technology"] ??= []).push(skill);
     return result;
   }, {});
-  const featured = projects.filter(project => project.featured);
-  const selectedProjects = [...featured, ...projects.filter(project => !project.featured)].slice(0, 3);
+  const catalogProjects = [...projects, ...fallbackProjects.filter(defaultProject => !projects.some(project => project.slug === defaultProject.slug))];
+  const featured = catalogProjects.filter(project => project.featured);
+  const selectedProjects = [...featured, ...catalogProjects.filter(project => !project.featured)].slice(0, 3);
 
   return (
     <main className="premium-home">
@@ -36,22 +40,22 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
           <Link className="premium-brand nexora-brand" href="/" aria-label="NEXORA by Emanuel Kirui home"><span className="nexora-mark" aria-hidden="true">N</span><span className="nexora-word">NEXORA</span><small>by Emanuel Kirui</small></Link>
           <nav className="premium-nav-links" aria-label="Main navigation">
             <a href="#about">About</a><a href="#work">Projects</a><a href="#services">Services</a><a href="#expertise">Expertise</a><a href="#education">Education</a>
-            <Link href="/blog">Journal</Link><Link href="/cv">CV</Link>
+            <Link href="/blog">Journal</Link><Link href="/cv">CV</Link><Link href="/opportunities">Opportunity kits</Link>
           </nav>
-          <div className="premium-nav-actions"><Link className="premium-nav-cv" href="/cv">For recruiters · CV</Link><a className="premium-nav-cta" href="#contact">Discuss a project <ArrowUpRight size={15}/></a></div>
+          <div className="premium-nav-actions"><Link className="premium-nav-cv" href="/opportunities">Opportunity kits</Link><Link className="premium-nav-cv" href="/recruitment">For recruiters · Profile</Link><a className="premium-nav-cta" href="#contact">Discuss a project <ArrowUpRight size={15}/></a></div>
         </div>
       </header>
 
       <section className="premium-hero" id="home">
         <div className="premium-container premium-hero-grid">
           <div className="premium-hero-copy">
-            <div className="premium-overline"><span className="premium-pulse"/> NEXORA <span className="overline-divider"/> SOFTWARE ENGINEERING <span className="overline-divider"/> KENYA</div>
+            <div className="premium-overline"><span className="premium-pulse"/> NEXORA <span className="overline-divider"/> FULL-STACK SOFTWARE ENGINEERING <span className="overline-divider"/> KENYA</div>
             <h1>Engineering ideas into <span>useful software.</span></h1>
             <p className="premium-lead">{profile.bio}</p>
             <div className="premium-actions">
               <a className="premium-button premium-button-primary" href="#work">Explore selected work <ArrowUpRight size={17}/></a>
               <a className="premium-button premium-button-ghost" href="#contact">Discuss a project <ArrowRight size={16}/></a>
-              <Link className="premium-button premium-button-ghost" href="/cv">Recruiters · View CV <ArrowUpRight size={16}/></Link>
+              <Link className="premium-button premium-button-ghost" href="/recruitment">Graduate recruiters · View profile <ArrowUpRight size={16}/></Link>
             </div>
             <div className="premium-hero-meta">
               <span><MapPin size={14}/>{profile.location || "Kenya"}</span>
@@ -66,7 +70,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
               <div className="hero-code-body">
                 <div className="code-muted">01 <span>const</span> developer = {"{"}</div>
                 <div className="code-line">02&nbsp;&nbsp; name: <b>&quot;{profile.full_name}&quot;</b>,</div>
-                <div className="code-line">03&nbsp;&nbsp; focus: <b>&quot;Backend + AI&quot;</b>,</div>
+                <div className="code-line">03&nbsp;&nbsp; focus: <b>&quot;Full-stack engineering&quot;</b>,</div>
                 <div className="code-line">04&nbsp;&nbsp; build: <b>&quot;Useful things&quot;</b>,</div>
                 <div className="code-muted">05 {"}"};</div>
                 <div className="code-cursor">▍</div>
@@ -77,7 +81,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
               {profile.avatar_url ? <Image src={profile.avatar_url} alt={profile.full_name} width={112} height={112} unoptimized/> : <span>{initials}</span>}
             </div>
             <div className="hero-floating-label label-one"><Code2 size={15}/> Build with purpose</div>
-            <div className="hero-floating-label label-two"><Cloud size={15}/> Java · AI · Cloud</div>
+            <div className="hero-floating-label label-two"><Cloud size={15}/> React · Java · Cloud</div>
           </div>
         </div>
         <a className="premium-scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={14}/></a>
@@ -92,7 +96,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
               <div className="premium-socials">
                 {profile.github_url && <a href={profile.github_url} target="_blank" rel="noreferrer"><Github size={16}/> GitHub <ArrowUpRight size={13}/></a>}
                 {profile.linkedin_url && <a href={profile.linkedin_url} target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn <ArrowUpRight size={13}/></a>}
-                {profile.email && <a href={"mailto:" + profile.email}><Mail size={16}/> Email <ArrowUpRight size={13}/></a>}
+                {publicEmail && <a href={"mailto:" + publicEmail}><Mail size={16}/> Email <ArrowUpRight size={13}/></a>}
               </div>
             </div>
           </div>
@@ -118,6 +122,8 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
           </div>
         </div>
       </section>
+
+      <div className="premium-github-wrap"><GithubShowcase/></div>
 
       <section className="premium-section premium-services" id="services">
         <div className="premium-container">
@@ -155,7 +161,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
       <section className="premium-contact" id="contact">
         <div className="premium-container premium-contact-inner"><div className="premium-section-index">06 / LET’S CONNECT</div><h2>Let’s find the<br/><span>right next step.</span></h2><p>For internship and employment opportunities, freelance projects or technical collaboration, choose the route that best describes your enquiry. Messages are handled through the existing portfolio contact system.</p>
           <div className="premium-actions">
-            {profile.email && <a className="premium-button premium-button-primary" href={"mailto:" + profile.email}><Mail size={16}/> Send an email <ArrowUpRight size={15}/></a>}
+            {publicEmail && <a className="premium-button premium-button-primary" href={"mailto:" + publicEmail}><Mail size={16}/> Send an email <ArrowUpRight size={15}/></a>}
             {profile.phone && <a className="premium-button premium-button-ghost" href={"https://wa.me/" + whatsappNumber(profile.phone) + "?text=" + encodeURIComponent("Hello Emanuel, I found your portfolio and would like to connect.")} target="_blank" rel="noreferrer"><MessageCircle size={16}/> WhatsApp <ArrowUpRight size={15}/></a>}
             <Link className="premium-button premium-button-ghost" href="/portfolio#contact">Send a project enquiry <ArrowUpRight size={15}/></Link>
             <Link className="premium-button premium-button-ghost" href="/portfolio#contact">Internship / employment enquiry <ArrowUpRight size={15}/></Link>

@@ -8,7 +8,7 @@ export async function submitEnquiry(_previousState: { ok: boolean; message: stri
   const subject = String(formData.get("subject") ?? "").trim();
   const message = String(formData.get("message") ?? "").trim();
   const enquiry_type = String(formData.get("enquiry_type") ?? "General");
-  const allowed = ["Internship / employment","Project collaboration","Freelance enquiry","General"];
+  const allowed = ["Graduate employment","Full-time employment","Internship","Interview invitation","Recruitment enquiry","Technical collaboration","Project collaboration","Freelance enquiry","General"];
   if (name.length < 2 || name.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || subject.length < 2 || subject.length > 160 || message.length < 10 || message.length > 5000 || !allowed.includes(enquiry_type)) {
     return { ok: false, message: "Please check your details and try again." };
   }
