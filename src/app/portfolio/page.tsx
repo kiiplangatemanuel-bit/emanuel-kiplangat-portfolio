@@ -1,4 +1,5 @@
-import Link from "next/link";\nimport type { Metadata } from "next";
+import Link from "next/link";
+import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin, Sparkles, BriefcaseBusiness, Award, BookOpen, Code2 } from "lucide-react";
 import { getPortfolioData } from "@/lib/data";
@@ -8,7 +9,8 @@ import ProjectBrowser from "@/components/project-browser";
 import GithubShowcase from "@/components/github-showcase";
 import ContactForm from "@/components/contact-form";
 
-export const dynamic = "force-dynamic";\nexport const metadata: Metadata = { title: "Portfolio & Enquiries", description: "Explore the engineering projects, skills and professional background of Emanuel Kirui. Contact NEXORA for opportunities and project enquiries." };
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Portfolio & Enquiries", description: "Explore the engineering projects, skills and professional background of Emanuel Kirui. Contact NEXORA for opportunities and project enquiries." };
 
 export default async function HomePage() {
   const { profile, projects, skills, education } = await getPortfolioData();
