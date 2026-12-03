@@ -78,7 +78,7 @@ export default async function CvPage() {
       <div className="cv-project-list">
         {selectedProjects.map(project => {
           const sourceRepository = project.repo_url || (project.slug === "onecore-digital-hub" ? "https://github.com/kiiplangatemanuel-bit/onecore-digital-hub" : project.slug === "peachcar" ? "https://github.com/kiiplangatemanuel-bit/peachcar" : "");
-          const liveProjectUrl = project.live_url || (project.slug === "onecore-digital-hub" ? "https://onecorebos.vercel.app/" : project.slug === "peachcar" ? "https://peachcar.vercel.app/" : "");
+          const liveProjectUrl = project.slug === "onecore-digital-hub" ? "https://onecorebos.vercel.app/" : project.slug === "peachcar" ? "https://peachcar.vercel.app/" : project.live_url || "";
           return <article className="cv-project-item" key={project.id}>
             <div>
               <span className="cv-project-status">{project.slug === "civictrack-kenya" ? "ACADEMIC PROPOSAL" : project.slug === "onecore-digital-hub" ? "IN DEVELOPMENT" : project.slug === "peachcar" ? "LIVE SITE · INVENTORY PENDING" : "PROJECT"}</span>
