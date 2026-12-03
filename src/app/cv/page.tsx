@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDownToLine, ArrowLeft, ArrowUpRight, BookOpen, BriefcaseBusiness, Code2, Github, Linkedin, Mail, ShieldCheck } from "lucide-react";
-import { getPortfolioData } from "@/lib/data";
+import { fallbackProjects, getPortfolioData } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
 import PrintCvButton from "@/components/print-cv-button";
 import type { Certification, Experience } from "@/lib/types";
@@ -28,7 +28,12 @@ export default async function CvPage() {
       certifications = (certificationResult.data ?? []) as Certification[];
     } catch { /* The profile remains usable if optional CMS collections are unavailable. */ }
   }
-  const selectedProjects = projects.filter(project => project.published).slice(0, 4);
+  // CMS records take precedence; curated public projects fill gaps without database writes.
+  const catalogProjects = [
+    ...projects,
+    ...fallbackProjects.filter(defaultProject => !projects.some(project => project.slug === defaultProject.slug))
+  ];
+  const selectedProjects = catalogProjects.filter(project => project.published).slice(0, 4);
   const skillGroups = skills.reduce<Record<string, typeof skills>>((groups, skill) => {
     (groups[skill.category || "Technical skills"] ??= []).push(skill);
     return groups;
@@ -69,11 +74,30 @@ export default async function CvPage() {
     <section className="section cv-section" id="selected-work">
       <div className="section-kicker">02 / SELECTED ENGINEERING WORK</div>
       <h2>Projects & practical experience</h2>
+      <p className="cv-section-intro">Explore each case study, inspect the source repositories and open live deployments where available.</p>
       <div className="cv-project-list">
-        {selectedProjects.map(project => <article className="cv-project-item" key={project.id}>
-          <div><span className="cv-project-status">{project.slug === "civictrack-kenya" ? "ACADEMIC PROPOSAL" : project.slug === "onecore-digital-hub" ? "IN DEVELOPMENT" : project.slug === "peachcar" ? "LIVE SITE · INVENTORY PENDING" : "PROJECT"}</span><h3>{project.title}</h3><p>{project.summary}</p><div className="tags">{project.technologies?.map(technology => <span className="tag" key={technology}>{technology}</span>)}</div></div>
-          <Link href={"/projects/" + project.slug} aria-label={"Read " + project.title + " case study"}><ArrowUpRight size={18}/></Link>
-        </article>)}
+        {selectedProjects.map(project => {
+          const sourceRepository = project.repo_url || (project.slug === "onecore-digital-hub" ? "https://github.com/kiiplangatemanuel-bit/onecore-digital-hub" : project.slug === "peachcar" ? "https://github.com/kiiplangatemanuel-bit/peachcar" : "");
+          const liveProjectUrl = project.live_url || (project.slug === "onecore-digital-hub" ? "https://onecorebos.vercel.app/" : project.slug === "peachcar" ? "https://peachcar.vercel.app/" : "");
+          return <article className="cv-project-item" key={project.id}>
+            <div>
+              <span className="cv-project-status">{project.slug === "civictrack-kenya" ? "ACADEMIC PROPOSAL" : project.slug === "onecore-digital-hub" ? "IN DEVELOPMENT" : project.slug === "peachcar" ? "LIVE SITE · INVENTORY PENDING" : "PROJECT"}</span>
+              <h3>{project.title}</h3>
+              <p>{project.summary}</p>
+              <div className="tags">{project.technologies?.map(technology => <span className="tag" key={technology}>{technology}</span>)}</div>
+              <div className="cv-project-actions">
+                <Link href={"/projects/" + project.slug}>Case study <ArrowUpRight size={14}/></Link>
+                {sourceRepository && <a href={sourceRepository} target="_blank" rel="noreferrer"><Github size={14}/> Repository <ArrowUpRight size={13}/></a>}
+                {liveProjectUrl && <a href={liveProjectUrl} target="_blank" rel="noreferrer">Live project <ArrowUpRight size={13}/></a>}
+              </div>
+              <div className="cv-print-evidence-links">
+                {sourceRepository && <span>Source: {sourceRepository}</span>}
+                {liveProjectUrl && <span>Live: {liveProjectUrl}</span>}
+                <span>Case study: {typeof window === "undefined" ? "/projects/" + project.slug : ""}</span>
+              </div>
+            </div>
+          </article>;
+        })}
       </div>
       <p className="cv-evidence-note"><ShieldCheck size={15}/> Project descriptions reflect documented scope and status. Academic proposals and works in progress are identified clearly; no unverified employment or business performance metrics are claimed.</p>
     </section>
