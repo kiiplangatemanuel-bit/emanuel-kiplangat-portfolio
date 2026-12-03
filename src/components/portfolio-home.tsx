@@ -33,7 +33,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
     <main className="premium-home">
       <header className="premium-header">
         <div className="premium-container premium-nav">
-          <Link className="premium-brand" href="/" aria-label="Kiplangat Software Solutions home">K<span>.</span>S<span className="brand-word">S</span></Link>
+          <Link className="premium-brand nexora-brand" href="/" aria-label="NEXORA by Emanuel Kirui home"><span className="nexora-mark" aria-hidden="true">N</span><span className="nexora-word">NEXORA</span><small>by Emanuel Kirui</small></Link>
           <nav className="premium-nav-links" aria-label="Main navigation">
             <a href="#about">About</a><a href="#work">Projects</a><a href="#expertise">Expertise</a><a href="#education">Education</a>
             <Link href="/blog">Journal</Link><Link href="/cv">CV</Link>
@@ -144,7 +144,7 @@ export default function PortfolioHome({ profile, projects, skills, education }: 
         </div>
       </section>
 
-      <footer className="premium-footer"><div className="premium-container premium-footer-inner"><Link className="premium-brand" href="/">K<span>.</span>S<span className="brand-word">S</span></Link><span>© {new Date().getFullYear()} Kiplangat Software Solutions · Built by {profile.full_name}</span><a href="#home">Back to top ↑</a></div></footer>
+      <footer className="premium-footer"><div className="premium-container premium-footer-inner"><Link className="premium-brand" href="/">K<span>.</span>S<span className="brand-word">S</span></Link><span>© {new Date().getFullYear()} NEXORA by Emanuel Kirui · Technology built with purpose.</span><a href="#home">Back to top ↑</a></div></footer>
     </main>
   );
 }
