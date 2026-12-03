@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, BriefcaseBusiness, Building2, Inbox, Layers3 } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, Building2, Inbox, Layers3, UserRoundSearch } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import "../../opportunities/opportunities.css";
 
@@ -13,12 +13,13 @@ export default async function AdminOpportunitiesPage() {
       <div className="admin-header-actions"><Link className="btn secondary" href="/admin">← Main dashboard</Link><Link className="btn secondary" href="/opportunities" target="_blank">Open public kits ↗</Link></div>
     </header>
     <section className="admin-panel">
-      <div className="section-kicker">01 / RECRUITMENT</div><h2>Career opportunity workflow</h2>
-      <p className="muted">Use the downloadable job tracker to record each vacancy, application, contact, interview and follow-up. Keep the latest tailored CV and cover letter attached to the relevant application.</p>
+      <div className="section-kicker">01 / GRADUATE RECRUITMENT</div><h2>Recruiter-facing profile</h2>
+      <p className="muted">Review the public graduate full-stack profile, project evidence, education details and contact routes before sending applications. Keep all claims aligned with what you can demonstrate.</p>
       <div className="nexora-admin-opportunity-actions">
-        <a href="/resources/nexora/recruitment-profile.md" download><BriefcaseBusiness size={17}/> Recruitment profile <ArrowUpRight size={14}/></a>
+        <Link href="/recruitment"><UserRoundSearch size={17}/> Preview recruiter profile <ArrowUpRight size={14}/></Link>
+        <a href="/resources/nexora/recruitment-profile.md" download><BriefcaseBusiness size={17}/> Recruitment profile document <ArrowUpRight size={14}/></a>
         <a href="/resources/nexora/job-application-tracker.csv" download><Layers3 size={17}/> Job application tracker <ArrowUpRight size={14}/></a>
-        <Link href="/cv">Review public CV <ArrowUpRight size={14}/></Link>
+        <Link href="/cv">Review / print CV <ArrowUpRight size={14}/></Link>
       </div>
     </section>
     <section className="admin-panel">
@@ -32,7 +33,7 @@ export default async function AdminOpportunitiesPage() {
     </section>
     <section className="admin-panel">
       <div className="section-kicker">03 / EXISTING CMS CONNECTIONS</div><h2>Keep the portfolio current</h2>
-      <p className="muted">These links reuse the current protected CMS and enquiry records. No new database tables or data writes are introduced by this workspace.</p>
+      <p className="muted">These links reuse the current protected CMS and enquiry records. Persistent job applications and recruiter analytics are not yet connected to a portfolio database; the downloadable tracker remains a local file until the correct database and schema are approved.</p>
       <div className="nexora-admin-opportunity-actions">
         <Link href="/admin/content"><Layers3 size={17}/> Manage published services and experience <ArrowUpRight size={14}/></Link>
         <Link href="/admin/content"><Inbox size={17}/> Review existing enquiry inbox <ArrowUpRight size={14}/></Link>
