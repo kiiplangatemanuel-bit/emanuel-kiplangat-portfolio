@@ -22,10 +22,11 @@ export type BlogPost = { id:string; title:string; slug:string; excerpt:string; c
 
 export const defaultProfile: Profile = {
   full_name: "Emanuel Kiplangat Kirui",
-  headline: "Independent Software Developer · Java · Spring Boot · Backend Systems · AI Integration · Cloud",
-  bio: "I’m Emanuel Kiplangat Kirui, founder of Kiplangat Software Solutions and a fourth-year Bachelor of Science in Information Technology student at Karatina University, expected to graduate in 2027. I build practical software solutions, including professional websites, Java and Spring Boot applications, backend APIs and database-driven systems. I’m especially interested in AI integration and cloud technologies, and I aim to deliver reliable, maintainable software that solves real-world problems.",
+  headline: "Full-Stack Developer · React · Next.js · TypeScript · Java · Spring Boot",
+  bio: "I’m Emanuel Kiplangat Kirui, a fourth-year Bachelor of Science in Information Technology student at Karatina University, expected to graduate in 2027, and an independent software developer. I build practical web applications, backend APIs and database-driven systems, connecting user-facing experiences with server-side services and persistent data. My current technical direction includes React, Next.js, TypeScript, Java, Spring Boot, PostgreSQL, AI integration and cloud technologies. I value clear requirements, maintainable implementation, careful testing and honest reporting of project status.",
   location: "Kenya", email: "", phone: "",
   github_url: "https://github.com/kiiplangatemanuel-bit",
-  linkedin_url: "", avatar_url: "", resume_url: "",
-  availability_status: "Available for freelance projects and collaborations"
+  linkedin_url: "https://www.linkedin.com/in/emanuel-kirui-77abb8312/",
+  avatar_url: "", resume_url: "",
+  availability_status: "Open to suitable graduate and entry-level opportunities"
 };
