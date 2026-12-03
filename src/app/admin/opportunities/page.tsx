@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, Building2, Inbox, Layers3 } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
-import "../opportunities/opportunities.css";
+import "../../opportunities/opportunities.css";
 
 export const dynamic = "force-dynamic";
 
